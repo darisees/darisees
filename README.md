@@ -1,12 +1,13 @@
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/header.svg" width="100%" alt="Haidar Yahya. I break boundaries, not bonds. Computer Engineering Student, Cloud Solutions Architect Intern at AWS" />
+<br />
 
 <p>
-  <a href="mailto:dar.haidaryahya@gmail.com"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-email.svg" height="40" alt="Email" /></a>
-  <a href="https://www.linkedin.com/in/haidaryahyaa/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-linkedin.svg" height="40" alt="LinkedIn" /></a>
-  <a href="https://www.instagram.com/darisee_/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-instagram.svg" height="40" alt="Instagram" /></a>
-  <img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-portfolio.svg" height="40" alt="Portfolio (coming soon)" />
+  <a href="mailto:dar.haidaryahya@gmail.com"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-email.svg" height="32" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/haidaryahyaa/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-linkedin.svg" height="32" alt="LinkedIn" /></a>
+  <a href="https://www.instagram.com/darisee_/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-instagram.svg" height="32" alt="Instagram" /></a>
+  <img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-portfolio.svg" height="32" alt="Portfolio (coming soon)" />
 </p>
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/stack.svg" width="100%" alt="Tech stack drawn as a network: Cloud and Infrastructure, Networking, Observability, Backend and Data, Frontend, Automation, Design" />
