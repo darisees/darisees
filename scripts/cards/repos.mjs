@@ -19,8 +19,8 @@ export function reposCard(featured, details) {
   const list = featured
     .map((f) => ({ ...f, ...(details[f.repo] || {}) }))
     .sort((a, b) => String(b.pushedAt || '').localeCompare(String(a.pushedAt || '')))
-    .slice(0, 5);
-  const step = list.length > 4 ? 42 : 50;
+    .slice(0, 6);
+  const step = list.length > 5 ? 46 : 52;
   const top = 52;
 
   let body = softBg(W, H);

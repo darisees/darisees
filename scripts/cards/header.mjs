@@ -35,7 +35,6 @@ export function header(p) {
 <text x="48" y="180" font-size="20" class="mu" font-style="italic">${esc(p.bio)}</text>
 <rect x="48" y="200" width="3" height="20" fill="${T.teal}"/>
 <text x="60" y="215" font-size="13.5" class="m tl">${esc(p.role)}</text>
-<text x="48" y="252" font-size="11" class="m" style="fill:${T.muted};opacity:.55">network → cloud</text>
 
 <circle cx="895" cy="122" r="80" fill="url(#glow)"/>
 

@@ -3,10 +3,10 @@
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/header.svg" width="100%" alt="Haidar Yahya. I break boundaries, not bonds. Computer Engineering Student, Cloud Solutions Architect Intern at AWS" />
 
 <p>
-  <a href="mailto:dar.haidaryahya@gmail.com">Email</a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/haidaryahyaa/">LinkedIn</a> &nbsp;·&nbsp;
-  <a href="https://www.instagram.com/darisee_/">Instagram</a> &nbsp;·&nbsp;
-  Portfolio (soon)
+  <a href="mailto:dar.haidaryahya@gmail.com"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-email.svg" height="40" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/haidaryahyaa/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-linkedin.svg" height="40" alt="LinkedIn" /></a>
+  <a href="https://www.instagram.com/darisee_/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-instagram.svg" height="40" alt="Instagram" /></a>
+  <img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-portfolio.svg" height="40" alt="Portfolio (coming soon)" />
 </p>
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/stack.svg" width="100%" alt="Tech stack drawn as a network: Cloud and Infrastructure, Networking, Observability, Backend and Data, Frontend, Automation, Design" />
@@ -37,11 +37,13 @@ Computer Engineering student at Universitas Brawijaya (FILKOM), working across c
 - [BRECO-IoT-Project](https://github.com/darisees/BRECO-IoT-Project) (IoT, C++, Wokwi, TEKRA 2026)
 - [arknova](https://github.com/darisees/arknova) (Next.js, TypeScript, CSS)
 
+**Contributed to**
+- [aerovex-avx01-esp32](https://github.com/itsmuhammadfaiz/aerovex-avx01-esp32) (Microprocessor & Microcontroller course)
+- [SISTEM-MONITORING-RUANGAN](https://github.com/itsmuhammadfaiz/SISTEM-MONITORING-RUANGAN) (Intro to Information Security course)
+
 **Experience**
 - Cloud Solutions Architect Intern, AWS
 - Team leader, BRECO, TEKRA 2026 (IoT & Embedded System Concept Challenge)
 - Final examination project, SMK Telkom Malang (AWS and Ansible deployment)
-
-<sub>The cards above are SVG files built by a scheduled GitHub Actions workflow in this repository and published to the <code>output</code> branch.</sub>
 
 </details>

@@ -17,8 +17,8 @@ export function languagesCard(langsByRepo) {
   const sorted = Object.entries(score)
     .map(([l, s]) => [l, (s / repos) * 100])
     .sort((a, b) => b[1] - a[1]);
-  // Up to five languages above 0.5%; everything else is folded into Other.
-  const top = sorted.filter(([, p]) => p >= 0.5).slice(0, 5);
+  // Up to six languages above 0.5%; everything else is folded into Other.
+  const top = sorted.filter(([, p]) => p >= 0.5).slice(0, 6);
   const rest = 100 - top.reduce((a, [, p]) => a + p, 0);
   if (rest >= 0.05) top.push(['Other', rest]);
   const color = (l) => (l === 'Other' ? T.faint : langColor(l));

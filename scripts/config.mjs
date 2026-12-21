@@ -9,6 +9,14 @@ export const profile = {
   city: { name: 'Malang', country: 'ID', lat: -7.98, lon: 112.63, tz: 'Asia/Jakarta', tzLabel: 'WIB' },
 };
 
+// Link buttons under the banner. A button without `href` is drawn dimmed.
+export const socials = [
+  { icon: 'email', label: 'Email', href: 'mailto:dar.haidaryahya@gmail.com' },
+  { icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/haidaryahyaa/' },
+  { icon: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/darisee_/' },
+  { icon: 'portfolio', label: 'Portfolio', note: 'soon' },
+];
+
 // Tech stack, drawn as subnets on one network. `learning: true` marks tools still being learned.
 export const stack = [
   { name: 'Cloud & Infrastructure', cidr: '10.0.1.0/24', items: ['AWS', 'Linux', 'Docker', { name: 'Kubernetes', learning: true }, 'Nginx', 'Ansible'] },
@@ -34,8 +42,8 @@ export const featuredRepos = [
   { repo: 'darisees/ansible-wordpress-and-blog-automations', stack: ['Ansible', 'YAML'] },
   { repo: 'darisees/BRECO-IoT-Project' },
   { repo: 'darisees/aws-lambda-error-monitoring' },
-  // { repo: 'OWNER/aerovex', role: 'contributor' }, // Microprocessor & Microcontroller course
-  // { repo: 'OWNER/REPO', role: 'contributor' },    // Intro to Information Security course
+  { repo: 'itsmuhammadfaiz/aerovex-avx01-esp32', role: 'contributor' }, // Microprocessor & Microcontroller course
+  { repo: 'itsmuhammadfaiz/SISTEM-MONITORING-RUANGAN', role: 'contributor' }, // Intro to Information Security course
 ];
 
 // "Selected systems". Stars and last push come from the GitHub API.

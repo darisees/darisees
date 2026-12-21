@@ -42,9 +42,9 @@ function icon(kind, isDay) {
 
 export function liveCard({ city, listenbrainzUser }, weather, track, now = new Date()) {
   const W = 1000;
-  const H = 196;
+  const H = 216;
   const py = 52;
-  const ph = 120;
+  const ph = 140;
   let body = heading(24, 34, 'Live', `${city.name}, ${city.country} · synced ${clock(now, city.tz)} ${city.tzLabel}`);
 
   // Weather panel

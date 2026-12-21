@@ -5,7 +5,7 @@
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { profile, stack, stackRows, projects, featuredRepos } from './config.mjs';
+import { profile, socials, stack, stackRows, projects, featuredRepos } from './config.mjs';
 import { getRepos, getLanguages, getContributions, getWeather, getLastTrack, getRepoDetails } from './lib/data.mjs';
 import { header } from './cards/header.mjs';
 import { stackCard } from './cards/stack.mjs';
@@ -14,6 +14,7 @@ import { projectsCard } from './cards/projects.mjs';
 import { activityCard } from './cards/activity.mjs';
 import { languagesCard } from './cards/languages.mjs';
 import { reposCard } from './cards/repos.mjs';
+import { socialButton } from './cards/social.mjs';
 
 const out = process.argv[2] || 'dist';
 const token = process.env.GITHUB_TOKEN || '';
@@ -36,6 +37,7 @@ const reposP = getRepos(profile.user, token);
 reposP.catch(() => {}); // the cards that need it report the error themselves
 
 await build('header.svg', () => header(profile));
+for (const s of socials) await build(`btn-${s.icon}.svg`, () => socialButton({ ...s, disabled: !s.href }));
 await build('stack.svg', () => stackCard(stack, stackRows));
 
 await build('live.svg', async () => {
