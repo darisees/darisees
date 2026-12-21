@@ -2,7 +2,7 @@
 
 export const profile = {
   user: 'darisees',
-  name: 'Haidar',
+  name: 'Haidar Yahya',
   bio: 'I break boundaries, not bonds.',
   role: 'Computer Engineering Student · Cloud Solutions Architect Intern @ AWS',
   listenbrainzUser: 'darisee',
@@ -11,7 +11,7 @@ export const profile = {
 
 // Tech stack, drawn as subnets on one network. `learning: true` marks tools still being learned.
 export const stack = [
-  { name: 'Cloud & Infra', cidr: '10.0.1.0/24', items: ['AWS', 'Linux', 'Docker', { name: 'Kubernetes', learning: true }, 'Nginx', 'Ansible'] },
+  { name: 'Cloud & Infrastructure', cidr: '10.0.1.0/24', items: ['AWS', 'Linux', 'Docker', { name: 'Kubernetes', learning: true }, 'Nginx', 'Ansible'] },
   { name: 'Networking', cidr: '10.0.2.0/24', items: ['MikroTik', 'Cisco'] },
   { name: 'Observability', cidr: '10.0.3.0/24', items: ['Prometheus', 'Grafana'] },
   { name: 'Backend & Data', cidr: '10.0.4.0/24', items: ['Node.js', 'PostgreSQL', 'Python', 'C++'] },

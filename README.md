@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/darisees/darisees/output/header.svg" width="100%" alt="Haidar. I break boundaries, not bonds. Computer Engineering Student, Cloud Solutions Architect Intern at AWS" />
+<img src="https://raw.githubusercontent.com/darisees/darisees/output/header.svg" width="100%" alt="Haidar Yahya. I break boundaries, not bonds. Computer Engineering Student, Cloud Solutions Architect Intern at AWS" />
 
 <p>
   <a href="mailto:dar.haidaryahya@gmail.com">Email</a> &nbsp;·&nbsp;
@@ -9,7 +9,7 @@
   Portfolio (soon)
 </p>
 
-<img src="https://raw.githubusercontent.com/darisees/darisees/output/stack.svg" width="100%" alt="Tech stack drawn as a network: Cloud and Infra, Networking, Observability, Backend and Data, Frontend, Automation, Design" />
+<img src="https://raw.githubusercontent.com/darisees/darisees/output/stack.svg" width="100%" alt="Tech stack drawn as a network: Cloud and Infrastructure, Networking, Observability, Backend and Data, Frontend, Automation, Design" />
 
 <a href="https://listenbrainz.org/user/darisee/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/live.svg" width="100%" alt="Live card: Malang weather and the last track played, from ListenBrainz" /></a>
 
