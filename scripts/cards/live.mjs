@@ -40,7 +40,7 @@ function icon(kind, isDay) {
   }
 }
 
-export function liveCard({ city, lastfmUser }, weather, track, now = new Date()) {
+export function liveCard({ city, listenbrainzUser }, weather, track, now = new Date()) {
   const W = 1000;
   const H = 196;
   const py = 52;
@@ -66,7 +66,7 @@ export function liveCard({ city, lastfmUser }, weather, track, now = new Date())
   // Music panel
   const mx = 508;
   body += `<rect x="${mx}" y="${py}" width="468" height="${ph}" rx="10" fill="${T.bg}" stroke="${T.border}"/>
-<text x="${mx + 20}" y="${py + 26}" font-size="11" class="m tl">last played · last.fm/${esc(lastfmUser)}</text>`;
+<text x="${mx + 20}" y="${py + 26}" font-size="11" class="m tl">last played · listenbrainz/${esc(listenbrainzUser)}</text>`;
   if (track && !track.empty) {
     const playing = track.nowPlaying;
     const bars = [0, 1, 2, 3]
@@ -81,7 +81,7 @@ export function liveCard({ city, lastfmUser }, weather, track, now = new Date())
 <text x="${mx + 76}" y="${py + 86}" font-size="14" class="mu">${esc(truncate(track.artist, 44))}</text>
 <text x="${mx + 76}" y="${py + 106}" font-size="11" class="m ${playing ? 'tl' : 'mu'}">${esc(when)}</text>`;
   } else {
-    const msg = track?.empty ? 'No scrobbles yet.' : 'Last.fm is not connected yet.';
+    const msg = track?.empty ? 'No listens yet.' : 'Music data is unavailable right now.';
     body += `<text x="${mx + 20}" y="${py + 70}" font-size="14" class="mu">${msg}</text>`;
   }
 

@@ -1,6 +1,6 @@
 // Builds every profile card as an SVG file.
 // Usage: node scripts/generate.mjs [outDir]
-// Env: GITHUB_TOKEN (optional locally, set in Actions), LASTFM_API_KEY (optional).
+// Env: GITHUB_TOKEN (optional locally, set in Actions).
 // A card whose data source fails is skipped, so the previous file in outDir stays in place.
 
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -17,7 +17,6 @@ import { reposCard } from './cards/repos.mjs';
 
 const out = process.argv[2] || 'dist';
 const token = process.env.GITHUB_TOKEN || '';
-const lastfmKey = process.env.LASTFM_API_KEY || '';
 const now = new Date();
 await mkdir(out, { recursive: true });
 
@@ -42,9 +41,9 @@ await build('stack.svg', () => stackCard(stack, stackRows));
 await build('live.svg', async () => {
   const [weather, track] = await Promise.all([
     getWeather(profile.city).catch((e) => (console.warn(`      weather: ${e.message}`), null)),
-    getLastTrack(profile.lastfmUser, lastfmKey).catch((e) => (console.warn(`      last.fm: ${e.message}`), null)),
+    getLastTrack(profile.listenbrainzUser).catch((e) => (console.warn(`      listenbrainz: ${e.message}`), null)),
   ]);
-  if (!weather && !track && lastfmKey) throw new Error('no live data');
+  if (!weather && !track) throw new Error('no live data');
   return liveCard(profile, weather, track, now);
 });
 

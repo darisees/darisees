@@ -104,20 +104,18 @@ export async function getWeather({ lat, lon, tz }) {
   return (await getJSON(url)).current;
 }
 
-// Most recent track from Last.fm. Needs LASTFM_API_KEY.
-export async function getLastTrack(user, apiKey) {
-  if (!apiKey) return null;
-  const url =
-    `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${encodeURIComponent(user)}` +
-    `&api_key=${apiKey}&format=json&limit=1`;
-  const json = await getJSON(url);
-  const t = json?.recenttracks?.track?.[0];
-  if (!t) return { empty: true };
-  return {
-    name: t.name,
-    artist: t.artist?.['#text'] || '',
-    album: t.album?.['#text'] || '',
-    nowPlaying: t['@attr']?.nowplaying === 'true',
-    playedAt: t.date?.uts ? new Date(Number(t.date.uts) * 1000) : null,
-  };
+// Most recent track from ListenBrainz (public API, no key needed).
+// Checks "playing now" first, then falls back to the latest recorded listen.
+export async function getLastTrack(user) {
+  const base = `https://api.listenbrainz.org/1/user/${encodeURIComponent(user)}`;
+  const toTrack = (m, extra) => ({ name: m.track_name, artist: m.artist_name || '', album: m.release_name || '', ...extra });
+
+  const now = await getJSON(`${base}/playing-now`);
+  const playing = now?.payload?.listens?.[0]?.track_metadata;
+  if (playing) return toTrack(playing, { nowPlaying: true, playedAt: null });
+
+  const recent = await getJSON(`${base}/listens?count=1`);
+  const last = recent?.payload?.listens?.[0];
+  if (!last) return { empty: true };
+  return toTrack(last.track_metadata, { nowPlaying: false, playedAt: new Date(last.listened_at * 1000) });
 }

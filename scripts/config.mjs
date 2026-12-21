@@ -5,7 +5,7 @@ export const profile = {
   name: 'Haidar',
   bio: 'I break boundaries, not bonds.',
   role: 'Computer Engineering Student · Cloud Solutions Architect Intern @ AWS',
-  lastfmUser: 'darisee',
+  listenbrainzUser: 'darisee',
   city: { name: 'Malang', country: 'ID', lat: -7.98, lon: 112.63, tz: 'Asia/Jakarta', tzLabel: 'WIB' },
 };
 

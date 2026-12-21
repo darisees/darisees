@@ -11,7 +11,7 @@
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/stack.svg" width="100%" alt="Tech stack drawn as a network: Cloud and Infra, Networking, Observability, Backend and Data, Frontend, Automation, Design" />
 
-<a href="https://www.last.fm/user/darisee"><img src="https://raw.githubusercontent.com/darisees/darisees/output/live.svg" width="100%" alt="Live card: Malang weather and the last track played on Last.fm" /></a>
+<a href="https://listenbrainz.org/user/darisee/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/live.svg" width="100%" alt="Live card: Malang weather and the last track played, from ListenBrainz" /></a>
 
 <a href="https://github.com/darisees?tab=repositories"><img src="https://raw.githubusercontent.com/darisees/darisees/output/projects.svg" width="100%" alt="Selected systems: Ansible WordPress automation, AWS Lambda error monitoring, BRECO IoT, ARKNOVA website" /></a>
 
