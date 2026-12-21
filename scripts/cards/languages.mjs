@@ -1,9 +1,9 @@
-import { T, esc, card, langColor } from '../lib/svg.mjs';
+import { T, esc, langColor } from '../lib/svg.mjs';
 import { softBg, HALF_W, HALF_H } from './half.mjs';
 
 // Each repository counts equally: its bytes are split into language shares first,
 // so one repo with a large vendored file cannot take over the whole card.
-export function languagesCard(langsByRepo) {
+export function languagesPanel(langsByRepo) {
   const W = HALF_W;
   const H = HALF_H;
   const score = {};
@@ -23,13 +23,15 @@ export function languagesCard(langsByRepo) {
   if (rest >= 0.05) top.push(['Other', rest]);
   const color = (l) => (l === 'Other' ? T.faint : langColor(l));
 
-  let body = softBg(W, H);
+  let body = softBg(W, H, 'lang');
   const bx = 32;
   const bw = W - 64;
-  const by = 40;
+  // Centre the bar and list vertically: bar, 44px gap, rows 50px apart, last percent line.
+  const rows = Math.ceil(top.length / 2);
+  const by = Math.round((H - (10 + 44 + (rows - 1) * 50 + 23)) / 2);
   // Segmented bar with a small gap between languages.
   let x = bx;
-  body += `<clipPath id="bar"><rect x="${bx}" y="${by}" width="${bw}" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">`;
+  body += `<clipPath id="lang-bar"><rect x="${bx}" y="${by}" width="${bw}" height="10" rx="5"/></clipPath><g clip-path="url(#lang-bar)">`;
   top.forEach(([l, p], i) => {
     const w = (bw * p) / 100;
     body += `<rect x="${x}" y="${by}" width="${Math.max(0, w - (i < top.length - 1 ? 2 : 0))}" height="10" fill="${color(l)}"/>`;
@@ -38,8 +40,8 @@ export function languagesCard(langsByRepo) {
   body += '</g>';
 
   top.forEach(([l, p], i) => {
-    const cx = bx + (i % 2) * 216;
-    const cy = 94 + Math.floor(i / 2) * 50;
+    const cx = bx + (i % 2) * 220;
+    const cy = by + 54 + Math.floor(i / 2) * 50;
     const marker =
       l === 'Other'
         ? `<rect x="${cx}" y="${cy - 11}" width="12" height="12" rx="3" fill="none" stroke="${T.muted}"/>`
@@ -49,5 +51,5 @@ export function languagesCard(langsByRepo) {
 <text x="${cx + 22}" y="${cy + 19}" font-size="11.5" class="m mu">${p.toFixed(1)}%</text>`;
   });
 
-  return card(W, H, `Languages across ${repos} public repos: ${top.map(([l, p]) => `${l} ${p.toFixed(1)}%`).join(', ')}`, body);
+  return { body, alt: `Languages across ${repos} public repos: ${top.map(([l, p]) => `${l} ${p.toFixed(1)}%`).join(', ')}` };
 }

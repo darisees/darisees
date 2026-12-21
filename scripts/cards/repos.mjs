@@ -1,4 +1,4 @@
-import { esc, card, truncate, monoW, T } from '../lib/svg.mjs';
+import { esc, truncate, monoW, T } from '../lib/svg.mjs';
 import { softBg, HALF_W, HALF_H } from './half.mjs';
 
 function badge(xRight, y, label, color) {
@@ -13,17 +13,17 @@ function badge(xRight, y, label, color) {
 
 // Curated repo list, most recently pushed first: name, then the top languages
 // GitHub reports (or the configured stack). The newest one gets a "latest" badge.
-export function reposCard(featured, details) {
+export function reposPanel(featured, details) {
   const W = HALF_W;
   const H = HALF_H;
   const list = featured
     .map((f) => ({ ...f, ...(details[f.repo] || {}) }))
     .sort((a, b) => String(b.pushedAt || '').localeCompare(String(a.pushedAt || '')))
     .slice(0, 4); // the four most recently pushed
-  const step = 60;
+  const step = 66;
   const top = (H - ((list.length - 1) * step + 34)) / 2 + 15; // centre the list vertically
 
-  let body = softBg(W, H);
+  let body = softBg(W, H, 'repos');
   list.forEach((f, i) => {
     const y = top + i * step;
     const langs = Object.entries(f.languages || {})
@@ -51,5 +51,5 @@ export function reposCard(featured, details) {
     if (i < list.length - 1) body += `<path d="M32,${y + (step + 8) / 2} H${W - 32}" stroke="${T.border}"/>`;
   });
 
-  return card(W, H, `Featured repositories: ${list.map((f) => f.repo.split('/')[1]).join(', ')}`, body);
+  return { body, alt: `Featured repositories: ${list.map((f) => f.repo.split('/')[1]).join(', ')}` };
 }

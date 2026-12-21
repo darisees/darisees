@@ -1,20 +1,31 @@
-import { T } from '../lib/svg.mjs';
+import { T, card } from '../lib/svg.mjs';
 
-// Shared size and backdrop for the two half-width cards that sit side by side.
-export const HALF_W = 490;
-export const HALF_H = 290;
+// The languages and featured-repos panels share one full-width image,
+// so their outer edges line up with the full-width cards above.
+export const PAIR_W = 1000;
+export const PAIR_GAP = 16;
+export const HALF_W = (PAIR_W - PAIR_GAP) / 2;
+export const HALF_H = 300;
 
-export function softBg(w, h) {
+// Panel backdrop and border. `id` keeps gradient ids unique inside the shared image.
+export function softBg(w, h, id) {
   return `<defs>
-  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+  <linearGradient id="sheen-${id}" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="${T.panel}"/>
     <stop offset="1" stop-color="${T.bg}"/>
   </linearGradient>
-  <radialGradient id="tint" cx="0.85" cy="0" r="0.7">
+  <radialGradient id="tint-${id}" cx="0.85" cy="0" r="0.7">
     <stop offset="0" stop-color="${T.teal}" stop-opacity="0.10"/>
     <stop offset="1" stop-color="${T.teal}" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="url(#sheen)"/>
-<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="url(#tint)"/>`;
+<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="url(#sheen-${id})" stroke="${T.border}"/>
+<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12" fill="url(#tint-${id})"/>`;
+}
+
+// Two panels side by side in one image: each is { body, alt }.
+export function pairCard(left, right) {
+  const body = `<g>${left.body}</g>
+<g transform="translate(${HALF_W + PAIR_GAP},0)">${right.body}</g>`;
+  return card(PAIR_W, HALF_H, `${left.alt}. ${right.alt}.`, body, '', { frame: false });
 }

@@ -17,8 +17,7 @@
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/activity.svg" width="100%" alt="Contribution heatmap for the last 12 months, with streaks" />
 
-<img src="https://raw.githubusercontent.com/darisees/darisees/output/languages.svg" width="49%" alt="Languages across public repositories" />
-<img src="https://raw.githubusercontent.com/darisees/darisees/output/repos.svg" width="49%" alt="Featured repositories and their languages" />
+<img src="https://raw.githubusercontent.com/darisees/darisees/output/overview.svg" width="100%" alt="Languages across public repositories, and featured repositories with their languages" />
 
 </div>
 

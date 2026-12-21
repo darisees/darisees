@@ -12,8 +12,9 @@ import { stackCard } from './cards/stack.mjs';
 import { liveCard } from './cards/live.mjs';
 import { projectsCard } from './cards/projects.mjs';
 import { activityCard } from './cards/activity.mjs';
-import { languagesCard } from './cards/languages.mjs';
-import { reposCard } from './cards/repos.mjs';
+import { languagesPanel } from './cards/languages.mjs';
+import { reposPanel } from './cards/repos.mjs';
+import { pairCard } from './cards/half.mjs';
 import { socialButton } from './cards/social.mjs';
 
 const out = process.argv[2] || 'dist';
@@ -56,10 +57,13 @@ await build('projects.svg', async () => {
 
 await build('activity.svg', async () => activityCard(await getContributions(profile.user, token)));
 
-await build('languages.svg', async () => languagesCard(await getLanguages(await reposP, token)));
-
-await build('repos.svg', async () =>
-  reposCard(featuredRepos, await getRepoDetails(featuredRepos.map((f) => f.repo), token)),
-);
+// Languages and featured repos share one full-width image so the edges line up.
+await build('overview.svg', async () => {
+  const [langs, details] = await Promise.all([
+    getLanguages(await reposP, token),
+    getRepoDetails(featuredRepos.map((f) => f.repo), token),
+  ]);
+  return pairCard(languagesPanel(langs), reposPanel(featuredRepos, details));
+});
 
 console.log(failed ? `${failed} card(s) kept their previous version.` : 'All cards built.');

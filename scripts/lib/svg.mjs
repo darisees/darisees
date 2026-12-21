@@ -67,7 +67,7 @@ export function clock(date, tz) {
   return new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
 }
 
-export function card(w, h, title, body, extraStyle = '') {
+export function card(w, h, title, body, extraStyle = '', { frame = true } = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="title">
 <title id="title">${esc(title)}</title>
 <style>
@@ -79,7 +79,7 @@ text{font-family:${SANS};fill:${T.text}}
 ${extraStyle}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
-<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${T.bg}" stroke="${T.border}"/>
+${frame ? `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${T.bg}" stroke="${T.border}"/>` : ''}
 ${body}
 </svg>
 `;
