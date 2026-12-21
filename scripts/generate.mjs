@@ -1,0 +1,64 @@
+// Builds every profile card as an SVG file.
+// Usage: node scripts/generate.mjs [outDir]
+// Env: GITHUB_TOKEN (optional locally, set in Actions), LASTFM_API_KEY (optional).
+// A card whose data source fails is skipped, so the previous file in outDir stays in place.
+
+import { mkdir, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { profile, stack, stackRows, projects, featuredRepos } from './config.mjs';
+import { getRepos, getLanguages, getContributions, getWeather, getLastTrack, getRepoDetails } from './lib/data.mjs';
+import { header } from './cards/header.mjs';
+import { stackCard } from './cards/stack.mjs';
+import { liveCard } from './cards/live.mjs';
+import { projectsCard } from './cards/projects.mjs';
+import { activityCard } from './cards/activity.mjs';
+import { languagesCard } from './cards/languages.mjs';
+import { reposCard } from './cards/repos.mjs';
+
+const out = process.argv[2] || 'dist';
+const token = process.env.GITHUB_TOKEN || '';
+const lastfmKey = process.env.LASTFM_API_KEY || '';
+const now = new Date();
+await mkdir(out, { recursive: true });
+
+let failed = 0;
+async function build(file, make) {
+  try {
+    await writeFile(join(out, file), await make());
+    console.log(`ok    ${file}`);
+  } catch (err) {
+    failed++;
+    console.warn(`skip  ${file}: ${err.message}`);
+  }
+}
+
+// Shared GitHub data, fetched once.
+const reposP = getRepos(profile.user, token);
+reposP.catch(() => {}); // the cards that need it report the error themselves
+
+await build('header.svg', () => header(profile));
+await build('stack.svg', () => stackCard(stack, stackRows));
+
+await build('live.svg', async () => {
+  const [weather, track] = await Promise.all([
+    getWeather(profile.city).catch((e) => (console.warn(`      weather: ${e.message}`), null)),
+    getLastTrack(profile.lastfmUser, lastfmKey).catch((e) => (console.warn(`      last.fm: ${e.message}`), null)),
+  ]);
+  if (!weather && !track && lastfmKey) throw new Error('no live data');
+  return liveCard(profile, weather, track, now);
+});
+
+await build('projects.svg', async () => {
+  const repos = await reposP;
+  return projectsCard(projects, Object.fromEntries(repos.map((r) => [r.name, r])), now);
+});
+
+await build('activity.svg', async () => activityCard(await getContributions(profile.user, token)));
+
+await build('languages.svg', async () => languagesCard(await getLanguages(await reposP, token)));
+
+await build('repos.svg', async () =>
+  reposCard(featuredRepos, await getRepoDetails(featuredRepos.map((f) => f.repo), token)),
+);
+
+console.log(failed ? `${failed} card(s) kept their previous version.` : 'All cards built.');
