@@ -6,7 +6,8 @@ export const PAIR_W = 1000;
 export const PAIR_GAP = 28; // space between the two panels
 export const PAIR_TOP = 10; // extra space above, away from the card before
 export const HALF_W = (PAIR_W - PAIR_GAP) / 2;
-export const HALF_H = 290;
+export const HALF_H = 270;
+export const PAD_Y = 34; // top padding inside each panel
 
 // Panel backdrop and border. `id` keeps gradient ids unique inside the shared image.
 export function softBg(w, h, id) {

@@ -1,5 +1,5 @@
 import { T, esc, langColor } from '../lib/svg.mjs';
-import { softBg, HALF_W, HALF_H } from './half.mjs';
+import { softBg, HALF_W, HALF_H, PAD_Y } from './half.mjs';
 
 // Each repository counts equally: its bytes are split into language shares first,
 // so one repo with a large vendored file cannot take over the whole card.
@@ -26,9 +26,7 @@ export function languagesPanel(langsByRepo) {
   let body = softBg(W, H, 'lang');
   const bx = 32;
   const bw = W - 64;
-  // Centre the bar and list vertically: bar, 44px gap, rows 50px apart, last percent line.
-  const rows = Math.ceil(top.length / 2);
-  const by = Math.round((H - (10 + 44 + (rows - 1) * 50 + 23)) / 2);
+  const by = PAD_Y;
   // Segmented bar with a small gap between languages.
   let x = bx;
   body += `<clipPath id="lang-bar"><rect x="${bx}" y="${by}" width="${bw}" height="10" rx="5"/></clipPath><g clip-path="url(#lang-bar)">`;

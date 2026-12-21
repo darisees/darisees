@@ -1,5 +1,5 @@
 import { esc, truncate, monoW, T } from '../lib/svg.mjs';
-import { softBg, HALF_W, HALF_H } from './half.mjs';
+import { softBg, HALF_W, HALF_H, PAD_Y } from './half.mjs';
 
 function badge(xRight, y, label, color) {
   const w = monoW(label, 10) + 18;
@@ -20,8 +20,8 @@ export function reposPanel(featured, details) {
     .map((f) => ({ ...f, ...(details[f.repo] || {}) }))
     .sort((a, b) => String(b.pushedAt || '').localeCompare(String(a.pushedAt || '')))
     .slice(0, 4); // the four most recently pushed
-  const step = 60;
-  const top = (H - ((list.length - 1) * step + 34)) / 2 + 15; // centre the list vertically
+  const step = 56;
+  const top = PAD_Y + 14; // first name's baseline; its text top sits at PAD_Y
 
   let body = softBg(W, H, 'repos');
   list.forEach((f, i) => {
