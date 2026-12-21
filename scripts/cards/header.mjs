@@ -1,6 +1,6 @@
 import { T, esc, card } from '../lib/svg.mjs';
 
-// Banner: name and bio on the left, a packet flowing lan -> edge router -> cloud on the right.
+// Banner: name and bio on the left, a packet flowing LAN -> Edge router -> Cloud on the right.
 export function header(p) {
   const W = 1000;
   const H = 280;
@@ -50,7 +50,7 @@ ${packets}
   <rect x="6" y="12" width="18" height="3" rx="1.5" fill="${T.faint}"/>
   <path d="M14,32 H26" stroke="${T.tealDim}" stroke-width="2" stroke-linecap="round"/>
 </g>
-<text x="690" y="252" font-size="11" class="m mu" text-anchor="middle">lan</text>
+<text x="690" y="252" font-size="11" class="m mu" text-anchor="middle">LAN</text>
 
 <!-- edge router -->
 <g transform="translate(765,200)">
@@ -60,13 +60,13 @@ ${packets}
   <circle cx="21" cy="12" r="2.4" class="led l2" fill="${T.teal}"/>
   <circle cx="30" cy="12" r="2.4" class="led l3" fill="${T.teal}"/>
 </g>
-<text x="790" y="252" font-size="11" class="m mu" text-anchor="middle">edge</text>
+<text x="790" y="252" font-size="11" class="m mu" text-anchor="middle">Edge</text>
 
 <!-- cloud -->
 <g transform="translate(895,122)">
   <path d="M-46,22 C-64,22 -66,-2 -48,-6 C-48,-28 -20,-36 -8,-20 C2,-40 36,-36 36,-10 C56,-10 60,22 38,22 Z"
         fill="${T.panel}" stroke="${T.teal}" stroke-width="1.8"/>
-  <text x="-6" y="11" font-size="13" class="m tl b" text-anchor="middle">cloud</text>
+  <text x="-6" y="11" font-size="13" class="m tl b" text-anchor="middle">Cloud</text>
 </g>
 `;
 

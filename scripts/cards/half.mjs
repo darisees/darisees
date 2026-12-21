@@ -2,7 +2,7 @@ import { T } from '../lib/svg.mjs';
 
 // Shared size and backdrop for the two half-width cards that sit side by side.
 export const HALF_W = 490;
-export const HALF_H = 320;
+export const HALF_H = 290;
 
 export function softBg(w, h) {
   return `<defs>

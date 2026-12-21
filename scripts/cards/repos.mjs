@@ -19,9 +19,9 @@ export function reposCard(featured, details) {
   const list = featured
     .map((f) => ({ ...f, ...(details[f.repo] || {}) }))
     .sort((a, b) => String(b.pushedAt || '').localeCompare(String(a.pushedAt || '')))
-    .slice(0, 6);
-  const step = list.length > 5 ? 46 : 52;
-  const top = 52;
+    .slice(0, 4); // the four most recently pushed
+  const step = 60;
+  const top = (H - ((list.length - 1) * step + 34)) / 2 + 15; // centre the list vertically
 
   let body = softBg(W, H);
   list.forEach((f, i) => {
