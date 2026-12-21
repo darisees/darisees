@@ -3,10 +3,15 @@
 export const profile = {
   user: 'darisees',
   name: 'Haidar Yahya',
-  bio: 'I break boundaries, not bonds.',
-  role: 'Computer Engineering Student · Cloud Solutions Architect Intern @ AWS',
+  // Banner text, top to bottom.
+  location: 'Malang, Indonesia',
+  greeting: "Hi, I'm Haidar.",
+  tagline: 'From packets to the cloud.',
+  about:
+    'Computer Engineering at Universitas Brawijaya. I set up networks, automate servers, and keep systems running from the rack to the cloud.',
+  role: 'Cloud & Infra / Cloud Solutions Architect Intern @ AWS',
   listenbrainzUser: 'darisee',
-  city: { name: 'Malang', country: 'ID', lat: -7.98, lon: 112.63, tz: 'Asia/Jakarta', tzLabel: 'WIB' },
+  city: { name: 'Malang', country: 'ID', lat: -7.98, lon: 112.63, tz: 'Asia/Jakarta', tzLabel: 'WIB', bmkgAdm4: '35.73.02.1001' }, // BMKG village code: Klojen, Kota Malang
 };
 
 // Link buttons under the banner. A button without `href` is drawn dimmed.
@@ -43,37 +48,37 @@ export const featuredRepos = [
   { repo: 'darisees/BRECO-IoT-Project' },
   { repo: 'darisees/aws-lambda-error-monitoring' },
   { repo: 'itsmuhammadfaiz/aerovex-avx01-esp32', role: 'contributor' }, // Microprocessor & Microcontroller course
-  { repo: 'itsmuhammadfaiz/SISTEM-MONITORING-RUANGAN', role: 'contributor' }, // Intro to Information Security course
+  { repo: 'itsmuhammadfaiz/secure-room-monitor-esp32', role: 'contributor' }, // Intro to Information Security course
 ];
 
-// "Selected systems". Stars and last push come from the GitHub API.
+// "Selected systems". `repo` is owner/name; stars and last push come from the GitHub API.
 export const projects = [
   {
-    repo: 'ansible-wordpress-and-blog-automations',
-    title: 'Ansible WordPress & Blog Automation',
-    kind: 'infra · automation',
-    desc: 'Automated WordPress and blog deployment on AWS EC2 with Ansible, behind an Application Load Balancer with Auto Scaling.',
-    tags: ['AWS EC2', 'Ansible', 'ALB', 'Auto Scaling'],
-  },
-  {
-    repo: 'aws-lambda-error-monitoring',
-    title: 'AWS Lambda Error Monitoring',
-    kind: 'cloud · observability',
-    desc: 'Detects Lambda errors with CloudWatch metric filters and alarms, then sends email alerts through SNS.',
-    tags: ['Lambda', 'CloudWatch', 'SNS', 'Python'],
-  },
-  {
-    repo: 'BRECO-IoT-Project',
-    title: 'BRECO · Smart Energy Conservation',
-    kind: 'iot · TEKRA 2026',
-    desc: 'IoT concept that monitors classroom occupancy and electrical load at FILKOM UB, and switches lamps and AC off automatically.',
-    tags: ['IoT', 'C++', 'Wokwi'],
-  },
-  {
-    repo: 'arknova',
+    repo: 'darisees/arknova',
     title: 'ARKNOVA Website',
     kind: 'web · frontend',
     desc: 'Website for ARKNOVA, a cloud infrastructure startup concept: page structure, UI components, animation, and branding.',
     tags: ['Next.js', 'TypeScript', 'CSS'],
+  },
+  {
+    repo: 'itsmuhammadfaiz/aerovex-avx01-esp32',
+    title: 'AEROVEX AVX-01',
+    kind: 'iot · embedded · team project',
+    desc: 'ESP32 air monitor that reads DHT22 and MQ135, then runs a filter fan and alarms when readings cross set limits.',
+    tags: ['ESP32', 'C++', 'DHT22', 'MQ135'],
+  },
+  {
+    repo: 'itsmuhammadfaiz/secure-room-monitor-esp32',
+    title: 'Secure Room Monitor',
+    kind: 'iot · security · team project',
+    desc: 'PIR motion alerts between two ESP32 boards over ESP-NOW, encrypted with TinyJAMBU-128 and signed with ECDSA.',
+    tags: ['ESP32', 'ESP-NOW', 'TinyJAMBU', 'ECDSA', 'Blynk'],
+  },
+  {
+    repo: 'darisees/ansible-wordpress-and-blog-automations',
+    title: 'Ansible WordPress & Blog Automation',
+    kind: 'infra · automation',
+    desc: 'Automated WordPress and blog deployment on AWS EC2 with Ansible, behind an Application Load Balancer with Auto Scaling.',
+    tags: ['AWS EC2', 'Ansible', 'ALB', 'Auto Scaling'],
   },
 ];

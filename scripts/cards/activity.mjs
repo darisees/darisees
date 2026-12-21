@@ -43,7 +43,7 @@ export function activityCard(days) {
         lastMonth = m;
       }
     }
-    body += `<rect x="${gx + col * STEP}" y="${gy + row * STEP}" width="${CELL}" height="${CELL}" rx="2.5" fill="${LEVEL[d.level] || LEVEL[0]}"><title>${d.count} on ${d.date}</title></rect>`;
+    body += `<rect x="${gx + col * STEP}" y="${gy + row * STEP}" width="${CELL}" height="${CELL}" rx="2.5" fill="${LEVEL[d.level] || LEVEL[0]}" class="cell" style="animation-delay:${(col * 0.025).toFixed(3)}s"><title>${d.count} on ${d.date}</title></rect>`;
   });
 
   const total = days.reduce((a, d) => a + d.count, 0);
@@ -77,5 +77,8 @@ export function activityCard(days) {
     H,
     `Contribution heatmap, last 12 months: ${total} contributions, ${active} active days, current streak ${current}, longest streak ${longest}`,
     head + body,
+    // Cells fill in week by week, left to right, when the image loads.
+    `.cell{transform-box:fill-box;transform-origin:center;animation:cell .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cell{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}`,
   );
 }

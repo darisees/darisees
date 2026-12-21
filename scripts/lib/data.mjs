@@ -38,7 +38,7 @@ export async function getRepoDetails(fullNames, token) {
       getJSON(`https://api.github.com/repos/${name}`, ghHeaders(token)),
       getJSON(`https://api.github.com/repos/${name}/languages`, ghHeaders(token)),
     ]);
-    out[name] = { pushedAt: info.pushed_at, languages };
+    out[name] = { pushedAt: info.pushed_at, languages, info };
   }
   return out;
 }
@@ -95,13 +95,49 @@ async function contributionsPage(user) {
   return days.sort((a, b) => a.date.localeCompare(b.date));
 }
 
+// BMKG weather codes mapped to the closest WMO code, so the card can draw one icon set.
+const BMKG_TO_WMO = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 3, 5: 45, 10: 45, 45: 45, 60: 61, 61: 63, 63: 65, 80: 80, 95: 95, 97: 95 };
+
+// Weather from BMKG, Indonesia's weather agency (public API, no key, attribution required).
+// BMKG publishes 3-hourly forecasts per village; take the slot closest to now.
+async function getBmkgWeather(adm4) {
+  const res = await getJSON(`https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=${encodeURIComponent(adm4)}`);
+  const slots = (res?.data?.[0]?.cuaca || []).flat();
+  if (!slots.length) throw new Error('bmkg: no forecast slots');
+  const now = Date.now();
+  const dist = (s) => Math.abs(Date.parse(s.datetime) - now);
+  const s = slots.reduce((best, x) => (dist(x) < dist(best) ? x : best));
+  const hour = Number(s.local_datetime.slice(11, 13));
+  return {
+    source: 'BMKG',
+    label: s.weather_desc_en,
+    weather_code: BMKG_TO_WMO[s.weather] ?? 3,
+    temperature_2m: s.t,
+    apparent_temperature: null, // BMKG does not publish a feels-like temperature
+    relative_humidity_2m: s.hu,
+    wind_speed_10m: s.ws,
+    is_day: hour >= 6 && hour < 18 ? 1 : 0,
+  };
+}
+
+export async function getWeather(city) {
+  if (city.bmkgAdm4) {
+    try {
+      return await getBmkgWeather(city.bmkgAdm4);
+    } catch (e) {
+      console.warn(`      weather: BMKG failed (${e.message}), using Open-Meteo`);
+    }
+  }
+  return getOpenMeteoWeather(city);
+}
+
 // Current weather from Open-Meteo (no API key).
-export async function getWeather({ lat, lon, tz }) {
+async function getOpenMeteoWeather({ lat, lon, tz }) {
   const url =
     `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
     `&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day` +
     `&timezone=${encodeURIComponent(tz)}`;
-  return (await getJSON(url)).current;
+  return { source: 'Open-Meteo', ...(await getJSON(url)).current };
 }
 
 // Most recent track from ListenBrainz (public API, no key needed).

@@ -77,12 +77,22 @@ text{font-family:${SANS};fill:${T.text}}
 .tl{fill:${T.teal}}
 .b{font-weight:700}
 ${extraStyle}
+.in{animation:in .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 </style>
 ${frame ? `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${T.bg}" stroke="${T.border}"/>` : ''}
 ${body}
 </svg>
 `;
+}
+
+// Entry animation: wrap content so it fades up once when the image loads.
+// The extra <g> keeps the CSS transform off elements that carry their own transform attribute.
+export function enter(content, delay) {
+  return `<g class="in" style="animation-delay:${delay.toFixed(2)}s">${content}</g>`;
 }
 
 // Small card heading: bold title plus a muted mono note.

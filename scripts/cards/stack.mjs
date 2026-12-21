@@ -1,4 +1,4 @@
-import { T, esc, card, heading, monoW } from '../lib/svg.mjs';
+import { T, esc, card, heading, monoW, enter } from '../lib/svg.mjs';
 
 const PAD = 24;
 const GAP = 16;
@@ -69,7 +69,8 @@ export function stackCard(stack, stackRows) {
   const top2 = busY + 30;
   const H = top2 + rows[1].h + 44;
 
-  let body = heading(PAD, 34, 'Tech stack', 'one network, seven subnets');
+  let body = enter(heading(PAD, 34, 'Tech stack', 'one network, seven subnets'), 0.05);
+  let bi = 0;
   let pi = 0;
   const links = [];
 
@@ -77,12 +78,14 @@ export function stackCard(stack, stackRows) {
     const y = ri === 0 ? top1 : top2;
     for (const b of row.boxes) {
       const cx = b.x + b.w / 2;
-      body += `<rect x="${b.x}" y="${y}" width="${b.w}" height="${row.h}" rx="10" fill="${T.bg}" stroke="${T.border}"/>
+      let box = `<rect x="${b.x}" y="${y}" width="${b.w}" height="${row.h}" rx="10" fill="${T.bg}" stroke="${T.border}"/>
 <text x="${b.x + 16}" y="${y + 24}" font-size="14" class="b">${esc(b.g.name)}</text>
 <text x="${b.x + 16}" y="${y + 40}" font-size="10.5" class="m mu">${esc(b.g.cidr)}</text>`;
       b.lines.forEach((line, li) => {
-        for (const it of line) body += pill(it, b.x + 16 + it.x, y + 52 + li * (PILL_H + PILL_GAP), pi++);
+        for (const it of line) box += pill(it, b.x + 16 + it.x, y + 52 + li * (PILL_H + PILL_GAP), pi++);
       });
+      // Subnets appear one after another.
+      body += enter(box, 0.15 + bi++ * 0.12);
       links.push(ri === 0 ? { x: cx, y1: y + row.h, y2: busY } : { x: cx, y1: busY, y2: y });
     }
   });
@@ -91,27 +94,30 @@ export function stackCard(stack, stackRows) {
   const xs = links.map((l) => l.x);
   const busX1 = Math.min(...xs);
   const busX2 = Math.max(...xs);
-  body += `<path d="M${busX1},${busY} H${busX2}" class="bus"/>`;
+  // The backbone, uplinks and core switch appear after the subnets.
+  let net = `<path d="M${busX1},${busY} H${busX2}" class="bus"/>`;
   links.forEach((l, i) => {
-    body += `<path d="M${l.x},${l.y1} V${l.y2}" class="up-link"/>`;
+    net += `<path d="M${l.x},${l.y1} V${l.y2}" class="up-link"/>`;
     // Packets go from the subnet to the bus on the top row, and from the bus down on the bottom row.
-    body += `<circle r="3" fill="${T.teal}"><animateMotion dur="2.4s" begin="${(i * 0.37).toFixed(2)}s" repeatCount="indefinite" path="M${l.x},${l.y1} V${l.y2}"/></circle>`;
+    net += `<circle r="3" fill="${T.teal}"><animateMotion dur="2.4s" begin="${(i * 0.37).toFixed(2)}s" repeatCount="indefinite" path="M${l.x},${l.y1} V${l.y2}"/></circle>`;
   });
-  body += `<circle r="3.5" fill="${T.teal}"><animateMotion dur="5s" repeatCount="indefinite" path="M${busX1},${busY} H${busX2}"/></circle>
+  net += `<circle r="3.5" fill="${T.teal}"><animateMotion dur="5s" repeatCount="indefinite" path="M${busX1},${busY} H${busX2}"/></circle>
 <circle r="3.5" fill="${T.tealDim}"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite" path="M${busX2},${busY} H${busX1}"/></circle>`;
 
   const coreX = W / 2;
-  body += `<g transform="translate(${coreX},${busY})">
+  net += `<g transform="translate(${coreX},${busY})">
   <rect x="-44" y="-12" width="88" height="24" rx="12" fill="${T.panel}" stroke="${T.teal}"/>
   <text y="4" font-size="10.5" class="m tl" text-anchor="middle">core-sw</text>
 </g>`;
 
+  body += enter(net, 0.15 + bi * 0.12);
+
   // Legend
   const ly = H - 18;
-  body += `<circle cx="${W - 230}" cy="${ly - 4}" r="3" fill="${T.teal}"/>
+  body += enter(`<circle cx="${W - 230}" cy="${ly - 4}" r="3" fill="${T.teal}"/>
 <text x="${W - 220}" y="${ly}" font-size="10.5" class="m mu">in use</text>
 <rect x="${W - 160}" y="${ly - 11}" width="22" height="13" rx="6.5" fill="none" stroke="${T.amber}" stroke-dasharray="4 3"/>
-<text x="${W - 130}" y="${ly}" font-size="10.5" class="m mu">still learning</text>`;
+<text x="${W - 130}" y="${ly}" font-size="10.5" class="m mu">still learning</text>`, 0.3 + bi * 0.12);
 
   const style = `
 .bus{fill:none;stroke:${T.tealDeep};stroke-width:2.5}

@@ -51,10 +51,12 @@ export function liveCard({ city, listenbrainzUser }, weather, track, now = new D
   body += `<rect x="24" y="${py}" width="468" height="${ph}" rx="10" fill="${T.bg}" stroke="${T.border}"/>
 <text x="44" y="${py + 26}" font-size="11" class="m tl">weather · ${esc(city.name.toLowerCase())}</text>`;
   if (weather) {
-    const [label, kind] = describe(weather.weather_code);
+    const [wmoLabel, kind] = describe(weather.weather_code);
+    const label = weather.label || wmoLabel;
+    const feels = weather.apparent_temperature == null ? '' : ` · feels ${Math.round(weather.apparent_temperature)}°C`;
     body += `<g transform="translate(84,${py + 72})">${icon(kind, weather.is_day === 1)}</g>
 <text x="140" y="${py + 72}" font-size="36" class="b">${Math.round(weather.temperature_2m)}°C</text>
-<text x="140" y="${py + 96}" font-size="14" class="mu">${esc(label)} · feels ${Math.round(weather.apparent_temperature)}°C</text>
+<text x="140" y="${py + 96}" font-size="14" class="mu">${esc(label + feels)}</text>
 <text x="300" y="${py + 58}" font-size="11" class="m mu">humidity</text>
 <text x="300" y="${py + 76}" font-size="15" class="m">${Math.round(weather.relative_humidity_2m)}%</text>
 <text x="390" y="${py + 58}" font-size="11" class="m mu">wind</text>
@@ -95,7 +97,7 @@ export function liveCard({ city, listenbrainzUser }, weather, track, now = new D
 @keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}`;
 
   const alt = [
-    weather ? `${city.name} weather: ${Math.round(weather.temperature_2m)}°C, ${describe(weather.weather_code)[0]}` : '',
+    weather ? `${city.name} weather: ${Math.round(weather.temperature_2m)}°C, ${weather.label || describe(weather.weather_code)[0]} (data: ${weather.source})` : '',
     track && !track.empty ? `Last played: ${track.name} by ${track.artist}` : '',
   ]
     .filter(Boolean)

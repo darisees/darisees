@@ -1,6 +1,6 @@
 <div align="center">
 
-<p><img src="https://raw.githubusercontent.com/darisees/darisees/output/header.svg" width="100%" alt="Haidar Yahya. I break boundaries, not bonds. Computer Engineering Student, Cloud Solutions Architect Intern at AWS" /></p>
+<p><img src="https://raw.githubusercontent.com/darisees/darisees/output/header.svg" width="100%" alt="Hi, I'm Haidar. From packets to the cloud. Computer Engineering at Universitas Brawijaya. Cloud Solutions Architect Intern at AWS" /></p>
 
 <p>
   <a href="mailto:dar.haidaryahya@gmail.com"><img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-email.svg" height="32" alt="Email" /></a>
@@ -13,7 +13,7 @@
 
 <a href="https://listenbrainz.org/user/darisee/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/live.svg" width="100%" alt="Live card: Malang weather and the last track played, from ListenBrainz" /></a>
 
-<a href="https://github.com/darisees?tab=repositories"><img src="https://raw.githubusercontent.com/darisees/darisees/output/projects.svg" width="100%" alt="Selected systems: Ansible WordPress automation, AWS Lambda error monitoring, BRECO IoT, ARKNOVA website" /></a>
+<a href="https://github.com/darisees?tab=repositories"><img src="https://raw.githubusercontent.com/darisees/darisees/output/projects.svg" width="100%" alt="Selected systems: ARKNOVA website, AEROVEX AVX-01, Secure Room Monitor, Ansible WordPress automation" /></a>
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/activity.svg" width="100%" alt="Contribution heatmap for the last 12 months, with streaks" />
 
@@ -38,7 +38,7 @@ Computer Engineering student at Universitas Brawijaya (FILKOM), working across c
 
 **Contributed to**
 - [aerovex-avx01-esp32](https://github.com/itsmuhammadfaiz/aerovex-avx01-esp32) (Microprocessor & Microcontroller course)
-- [SISTEM-MONITORING-RUANGAN](https://github.com/itsmuhammadfaiz/SISTEM-MONITORING-RUANGAN) (Intro to Information Security course)
+- [secure-room-monitor-esp32](https://github.com/itsmuhammadfaiz/secure-room-monitor-esp32) (Intro to Information Security course)
 
 **Experience**
 - Cloud Solutions Architect Intern, AWS

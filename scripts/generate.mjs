@@ -51,8 +51,9 @@ await build('live.svg', async () => {
 });
 
 await build('projects.svg', async () => {
-  const repos = await reposP;
-  return projectsCard(projects, Object.fromEntries(repos.map((r) => [r.name, r])), now);
+  // Projects can live under other owners (team repos), so look each one up by owner/name.
+  const details = await getRepoDetails(projects.map((p) => p.repo), token);
+  return projectsCard(projects, Object.fromEntries(Object.entries(details).map(([k, d]) => [k, d.info])), now);
 });
 
 await build('activity.svg', async () => activityCard(await getContributions(profile.user, token)));
