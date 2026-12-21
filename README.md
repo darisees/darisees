@@ -1,6 +1,7 @@
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/header.svg" width="100%" alt="Haidar Yahya. I break boundaries, not bonds. Computer Engineering Student, Cloud Solutions Architect Intern at AWS" />
+
 <br />
 
 <p>
