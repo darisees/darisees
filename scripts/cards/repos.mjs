@@ -20,7 +20,7 @@ export function reposPanel(featured, details) {
     .map((f) => ({ ...f, ...(details[f.repo] || {}) }))
     .sort((a, b) => String(b.pushedAt || '').localeCompare(String(a.pushedAt || '')))
     .slice(0, 4); // the four most recently pushed
-  const step = 66;
+  const step = 60;
   const top = (H - ((list.length - 1) * step + 34)) / 2 + 15; // centre the list vertically
 
   let body = softBg(W, H, 'repos');

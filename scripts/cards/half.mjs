@@ -3,9 +3,10 @@ import { T, card } from '../lib/svg.mjs';
 // The languages and featured-repos panels share one full-width image,
 // so their outer edges line up with the full-width cards above.
 export const PAIR_W = 1000;
-export const PAIR_GAP = 16;
+export const PAIR_GAP = 28; // space between the two panels
+export const PAIR_TOP = 10; // extra space above, away from the card before
 export const HALF_W = (PAIR_W - PAIR_GAP) / 2;
-export const HALF_H = 300;
+export const HALF_H = 290;
 
 // Panel backdrop and border. `id` keeps gradient ids unique inside the shared image.
 export function softBg(w, h, id) {
@@ -25,7 +26,7 @@ export function softBg(w, h, id) {
 
 // Two panels side by side in one image: each is { body, alt }.
 export function pairCard(left, right) {
-  const body = `<g>${left.body}</g>
-<g transform="translate(${HALF_W + PAIR_GAP},0)">${right.body}</g>`;
-  return card(PAIR_W, HALF_H, `${left.alt}. ${right.alt}.`, body, '', { frame: false });
+  const body = `<g transform="translate(0,${PAIR_TOP})">${left.body}</g>
+<g transform="translate(${HALF_W + PAIR_GAP},${PAIR_TOP})">${right.body}</g>`;
+  return card(PAIR_W, HALF_H + PAIR_TOP, `${left.alt}. ${right.alt}.`, body, '', { frame: false });
 }
