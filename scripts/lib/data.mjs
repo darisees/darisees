@@ -2,10 +2,19 @@
 
 const UA = { 'User-Agent': 'darisees-profile-cards' };
 
-async function getJSON(url, headers = {}) {
-  const res = await fetch(url, { headers: { ...UA, ...headers } });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url.split('?')[0]}`);
-  return res.json();
+// Retries a failed request twice, a few seconds apart: the music and weather APIs
+// sometimes refuse a request from a busy shared runner and accept the next one.
+async function getJSON(url, headers = {}, tries = 3) {
+  for (let i = 1; ; i++) {
+    try {
+      const res = await fetch(url, { headers: { ...UA, ...headers } });
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url.split('?')[0]}`);
+      return await res.json();
+    } catch (err) {
+      if (i >= tries || /\b(401|403|404)\b/.test(err.message)) throw err;
+      await new Promise((r) => setTimeout(r, 3000 * i));
+    }
+  }
 }
 
 function ghHeaders(token) {
