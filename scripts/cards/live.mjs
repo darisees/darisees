@@ -40,12 +40,6 @@ function icon(kind, isDay) {
   }
 }
 
-function playedAt(iso, tz) {
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(iso));
-  const get = (t) => parts.find((p) => p.type === t)?.value;
-  return `${get('day')} ${get('month')}, ${get('hour')}:${get('minute')}`;
-}
-
 export function liveCard({ city, listenbrainzUser }, weather, track, now = new Date()) {
   const W = 1000;
   const H = 216;
@@ -74,18 +68,18 @@ export function liveCard({ city, listenbrainzUser }, weather, track, now = new D
   // Music panel
   const mx = 508;
   body += `<rect x="${mx}" y="${py}" width="468" height="${ph}" rx="10" fill="${T.bg}" stroke="${T.border}"/>
-<text x="${mx + 20}" y="${py + 26}" font-size="11" class="m tl">last played · listenbrainz/${esc(listenbrainzUser)}</text>`;
+<text x="${mx + 20}" y="${py + 26}" font-size="11" class="m tl">music · listenbrainz/${esc(listenbrainzUser)}</text>`;
   if (track && !track.empty) {
-    // The image is only rebuilt every so often, so show when the track was played
-    // as a fixed date and time: "5m ago" or "now playing" would go stale in between.
-    const playing = false;
+    // Always show the latest listen as "now playing" with the equalizer running,
+    // even after playback has stopped (Riss's choice, 22 Dec 2026).
+    const playing = true;
     const bars = [0, 1, 2, 3]
       .map((i) => {
         const x = mx + 28 + i * 8;
         return `<rect x="${x}" y="${py + 52}" width="5" height="30" rx="2" fill="${T.teal}" class="${playing ? 'eq' : 'eq-off'}" style="animation-delay:${i * 0.18}s"/>`;
       })
       .join('');
-    const when = track.playedAt ? `played ${playedAt(track.playedAt, city.tz)} ${city.tzLabel}` : '';
+    const when = 'now playing';
     body += `<g>${bars}</g>
 <text x="${mx + 76}" y="${py + 64}" font-size="18" class="b">${esc(truncate(track.name, 34))}</text>
 <text x="${mx + 76}" y="${py + 86}" font-size="14" class="mu">${esc(truncate(track.artist, 44))}</text>
