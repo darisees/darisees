@@ -1,4 +1,4 @@
-import { T, esc, card, heading, truncate, relTime, clock } from '../lib/svg.mjs';
+import { T, esc, card, heading, truncate, clock } from '../lib/svg.mjs';
 
 // WMO weather codes used by Open-Meteo.
 function describe(code) {
@@ -40,6 +40,12 @@ function icon(kind, isDay) {
   }
 }
 
+function playedAt(iso, tz) {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date(iso));
+  const get = (t) => parts.find((p) => p.type === t)?.value;
+  return `${get('day')} ${get('month')}, ${get('hour')}:${get('minute')}`;
+}
+
 export function liveCard({ city, listenbrainzUser }, weather, track, now = new Date()) {
   const W = 1000;
   const H = 216;
@@ -70,14 +76,16 @@ export function liveCard({ city, listenbrainzUser }, weather, track, now = new D
   body += `<rect x="${mx}" y="${py}" width="468" height="${ph}" rx="10" fill="${T.bg}" stroke="${T.border}"/>
 <text x="${mx + 20}" y="${py + 26}" font-size="11" class="m tl">last played · listenbrainz/${esc(listenbrainzUser)}</text>`;
   if (track && !track.empty) {
-    const playing = track.nowPlaying;
+    // The image is only rebuilt every so often, so show when the track was played
+    // as a fixed date and time: "5m ago" or "now playing" would go stale in between.
+    const playing = false;
     const bars = [0, 1, 2, 3]
       .map((i) => {
         const x = mx + 28 + i * 8;
         return `<rect x="${x}" y="${py + 52}" width="5" height="30" rx="2" fill="${T.teal}" class="${playing ? 'eq' : 'eq-off'}" style="animation-delay:${i * 0.18}s"/>`;
       })
       .join('');
-    const when = playing ? 'now playing' : track.playedAt ? relTime(track.playedAt, now) : '';
+    const when = track.playedAt ? `played ${playedAt(track.playedAt, city.tz)} ${city.tzLabel}` : '';
     body += `<g>${bars}</g>
 <text x="${mx + 76}" y="${py + 64}" font-size="18" class="b">${esc(truncate(track.name, 34))}</text>
 <text x="${mx + 76}" y="${py + 86}" font-size="14" class="mu">${esc(truncate(track.artist, 44))}</text>

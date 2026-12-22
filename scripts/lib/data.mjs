@@ -148,7 +148,7 @@ export async function getLastTrack(user) {
 
   const now = await getJSON(`${base}/playing-now`);
   const playing = now?.payload?.listens?.[0]?.track_metadata;
-  if (playing) return toTrack(playing, { nowPlaying: true, playedAt: null });
+  if (playing) return toTrack(playing, { nowPlaying: true, playedAt: new Date().toISOString() });
 
   const recent = await getJSON(`${base}/listens?count=1`);
   const last = recent?.payload?.listens?.[0];

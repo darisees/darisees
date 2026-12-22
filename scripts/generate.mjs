@@ -3,7 +3,7 @@
 // Env: GITHUB_TOKEN (optional locally, set in Actions).
 // A card whose data source fails is skipped, so the previous file in outDir stays in place.
 
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { profile, socials, stack, stackRows, projects, featuredRepos } from './config.mjs';
 import { getRepos, getLanguages, getContributions, getWeather, getLastTrack, getRepoDetails } from './lib/data.mjs';
@@ -46,8 +46,14 @@ await build('live.svg', async () => {
     getWeather(profile.city).catch((e) => (console.warn(`      weather: ${e.message}`), null)),
     getLastTrack(profile.listenbrainzUser).catch((e) => (console.warn(`      listenbrainz: ${e.message}`), null)),
   ]);
-  if (!weather && !track) throw new Error('no live data');
-  return liveCard(profile, weather, track, now);
+  // The last good values are kept next to the cards, so a source that is down
+  // for one run shows its previous data instead of an "unavailable" message.
+  const cacheFile = join(out, 'live-data.json');
+  const prev = JSON.parse(await readFile(cacheFile, 'utf8').catch(() => '{}'));
+  const data = { weather: weather || prev.weather || null, track: track && !track.empty ? track : prev.track || track };
+  if (!data.weather && !data.track) throw new Error('no live data');
+  await writeFile(cacheFile, JSON.stringify(data, null, 2));
+  return liveCard(profile, data.weather, data.track, now);
 });
 
 await build('projects.svg', async () => {
