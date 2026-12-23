@@ -24,7 +24,7 @@ export const socials = [
 
 // Tech stack, drawn as subnets on one network. `learning: true` marks tools still being learned.
 export const stack = [
-  { name: 'Cloud & Infrastructure', cidr: '10.0.1.0/24', items: ['AWS', 'Linux', 'Docker', { name: 'Kubernetes', learning: true }, 'Nginx', 'Ansible'] },
+  { name: 'Cloud & Infrastructure', cidr: '10.0.1.0/24', items: ['AWS', 'Linux', 'Docker', 'Nginx', 'Ansible', { name: 'Kubernetes', learning: true }, { name: 'Terraform', learning: true }] },
   { name: 'Networking', cidr: '10.0.2.0/24', items: ['MikroTik', 'Cisco'] },
   { name: 'Observability', cidr: '10.0.3.0/24', items: ['Prometheus', 'Grafana'] },
   { name: 'Backend & Data', cidr: '10.0.4.0/24', items: ['Node.js', 'PostgreSQL', 'Python', 'C++'] },
@@ -35,7 +35,7 @@ export const stack = [
 
 // Two rows of subnets, with relative box widths.
 export const stackRows = [
-  { groups: [0, 1, 2], weights: [2, 1, 1] },
+  { groups: [0, 1, 2], weights: [2.3, 0.85, 0.85] },
   { groups: [3, 4, 5, 6], weights: [1.3, 1.1, 1, 0.6] },
 ];
 

@@ -1,13 +1,16 @@
 import { T, esc, card, heading, monoW, enter } from '../lib/svg.mjs';
+import { icons } from '../lib/icons.mjs';
 
 const PAD = 24;
 const GAP = 16;
 const PILL_H = 26;
 const PILL_GAP = 8;
 const FONT = 12;
+const ICON = 14;
+const TEXT_X = 32;
 
 function pillWidth(item) {
-  const w = 12 + 6 + 7 + monoW(item.name, FONT) + 12;
+  const w = TEXT_X + monoW(item.name, FONT) + 12;
   return item.learning ? w + monoW('learning', 9.5) + 14 : w;
 }
 
@@ -27,16 +30,28 @@ function layoutPills(items, innerW) {
   return rows;
 }
 
-function pill(it, x, y, i) {
+// AWS is not in Simple Icons, so it gets a small drawn mark: the word and the smile arrow.
+function awsMark() {
+  return `<text x="7" y="7.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="#E6EDF3" font-family="Arial,sans-serif">aws</text>
+  <path d="M1.5,10 Q7,13.2 12.5,10" fill="none" stroke="#FF9900" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M10.6,9.2 L12.8,9.9 L12.2,12" fill="none" stroke="#FF9900" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function logo(name) {
+  const ic = icons[name];
+  const inner = ic ? `<path d="${ic.path}" fill="${ic.hex}" transform="scale(${ICON / 24})"/>` : name === 'AWS' ? awsMark() : '';
+  return `<g transform="translate(11,${(PILL_H - ICON) / 2})">${inner}</g>`;
+}
+
+function pill(it, x, y) {
   const dash = it.learning ? ` stroke-dasharray="4 3"` : '';
   const stroke = it.learning ? T.amber : T.border;
-  const dot = it.learning ? T.amber : T.teal;
   let s = `<g transform="translate(${x},${y})">
   <rect width="${it.w}" height="${PILL_H}" rx="13" fill="${T.panel}" stroke="${stroke}"${dash}/>
-  <circle cx="15" cy="13" r="3" fill="${dot}" class="up" style="animation-delay:${(i % 7) * 0.35}s"/>
-  <text x="25" y="17.5" font-size="${FONT}" class="m">${esc(it.name)}</text>`;
+  ${logo(it.name)}
+  <text x="${TEXT_X}" y="17.5" font-size="${FONT}" class="m">${esc(it.name)}</text>`;
   if (it.learning) {
-    const lx = 25 + monoW(it.name, FONT) + 8;
+    const lx = TEXT_X + monoW(it.name, FONT) + 8;
     s += `<text x="${lx}" y="17" font-size="9.5" class="m" style="fill:${T.amber}">learning</text>`;
   }
   return s + '</g>';
@@ -71,7 +86,6 @@ export function stackCard(stack, stackRows) {
 
   let body = enter(heading(PAD, 34, 'Tech stack', 'one network, seven subnets'), 0.05);
   let bi = 0;
-  let pi = 0;
   const links = [];
 
   rows.forEach((row, ri) => {
@@ -82,7 +96,7 @@ export function stackCard(stack, stackRows) {
 <text x="${b.x + 16}" y="${y + 24}" font-size="14" class="b">${esc(b.g.name)}</text>
 <text x="${b.x + 16}" y="${y + 40}" font-size="10.5" class="m mu">${esc(b.g.cidr)}</text>`;
       b.lines.forEach((line, li) => {
-        for (const it of line) box += pill(it, b.x + 16 + it.x, y + 52 + li * (PILL_H + PILL_GAP), pi++);
+        for (const it of line) box += pill(it, b.x + 16 + it.x, y + 52 + li * (PILL_H + PILL_GAP));
       });
       // Subnets appear one after another.
       body += enter(box, 0.15 + bi++ * 0.12);
@@ -114,8 +128,8 @@ export function stackCard(stack, stackRows) {
 
   // Legend
   const ly = H - 18;
-  body += enter(`<circle cx="${W - 230}" cy="${ly - 4}" r="3" fill="${T.teal}"/>
-<text x="${W - 220}" y="${ly}" font-size="10.5" class="m mu">in use</text>
+  body += enter(`<rect x="${W - 238}" y="${ly - 11}" width="22" height="13" rx="6.5" fill="none" stroke="${T.border}"/>
+<text x="${W - 208}" y="${ly}" font-size="10.5" class="m mu">in use</text>
 <rect x="${W - 160}" y="${ly - 11}" width="22" height="13" rx="6.5" fill="none" stroke="${T.amber}" stroke-dasharray="4 3"/>
 <text x="${W - 130}" y="${ly}" font-size="10.5" class="m mu">still learning</text>`, 0.3 + bi * 0.12);
 
@@ -123,8 +137,7 @@ export function stackCard(stack, stackRows) {
 .bus{fill:none;stroke:${T.tealDeep};stroke-width:2.5}
 .up-link{fill:none;stroke:${T.faint};stroke-width:2;stroke-dasharray:5 5;animation:dash 1s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-10}}
-.up{animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}`;
+`;
 
   const names = stack.map((g) => `${g.name}: ${g.items.map((i) => (typeof i === 'string' ? i : `${i.name} (learning)`)).join(', ')}`);
   return card(W, H, `Tech stack. ${names.join('. ')}.`, body, style);

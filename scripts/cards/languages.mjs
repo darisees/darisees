@@ -39,7 +39,7 @@ export function languagesPanel(langsByRepo) {
 
   top.forEach(([l, p], i) => {
     const cx = bx + (i % 2) * 220;
-    const cy = by + 54 + Math.floor(i / 2) * 50;
+    const cy = by + 48 + Math.floor(i / 2) * 44;
     const marker =
       l === 'Other'
         ? `<rect x="${cx}" y="${cy - 11}" width="12" height="12" rx="3" fill="none" stroke="${T.muted}"/>`
