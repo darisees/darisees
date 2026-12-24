@@ -53,7 +53,15 @@ export const featuredRepos = [
 // Own repos to keep off the "Latest repos" card, as owner/name.
 export const featuredExclude = [];
 
-// "Selected systems". `repo` is owner/name; stars and last push come from the GitHub API.
+// "Selected systems" card. An own repo is shown when it has the GitHub topic
+// below; add or remove the topic on GitHub to change the card, no code edit needed.
+// The four most recently pushed showcase repos are shown.
+export const showcaseTopic = 'showcase';
+
+// Extra details per repo (owner/name). Title, kind, desc and tags here win over
+// what GitHub reports; a repo without an entry uses its name, its About text and
+// its other topics. `pin: true` shows a repo without the topic, for team repos
+// owned by someone else, where only the owner can add topics.
 export const projects = [
   {
     repo: 'darisees/arknova',
@@ -64,12 +72,14 @@ export const projects = [
   },
   {
     repo: 'itsmuhammadfaiz/aerovex-avx01-esp32',
+    pin: true,
     title: 'AEROVEX AVX-01',
     kind: 'iot · embedded · team project',
     desc: 'ESP32 air monitor that reads DHT22 and MQ135, then runs a filter fan and alarms when readings cross set limits.',
     tags: ['ESP32', 'C++', 'DHT22', 'MQ135'],
   },
   {
+    // Team repo, not pinned for now: set pin: true to show it again.
     repo: 'itsmuhammadfaiz/secure-room-monitor-esp32',
     title: 'Secure Room Monitor',
     kind: 'iot · security · team project',
@@ -82,5 +92,12 @@ export const projects = [
     kind: 'infra · automation',
     desc: 'Automated WordPress and blog deployment on AWS EC2 with Ansible, behind an Application Load Balancer with Auto Scaling.',
     tags: ['AWS EC2', 'Ansible', 'ALB', 'Auto Scaling'],
+  },
+  {
+    repo: 'darisees/homelab-monitoring',
+    title: 'Homelab Monitoring',
+    kind: 'infra · observability',
+    desc: 'Docker Compose homelab on a laptop: Nginx, n8n and PostgreSQL with backups, watched by Prometheus and Grafana.',
+    tags: ['Docker', 'Prometheus', 'Grafana', 'n8n'],
   },
 ];

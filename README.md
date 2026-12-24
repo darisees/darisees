@@ -13,7 +13,7 @@
 
 <a href="https://listenbrainz.org/user/darisee/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/live.svg" width="100%" alt="Live card: Malang weather and the last track played, from ListenBrainz" /></a>
 
-<a href="https://github.com/darisees?tab=repositories"><img src="https://raw.githubusercontent.com/darisees/darisees/output/projects.svg" width="100%" alt="Selected systems: ARKNOVA website, AEROVEX AVX-01, Secure Room Monitor, Ansible WordPress automation" /></a>
+<a href="https://github.com/darisees?tab=repositories"><img src="https://raw.githubusercontent.com/darisees/darisees/output/projects.svg" width="100%" alt="Selected systems: four showcase projects by Haidar" /></a>
 
 <img src="https://raw.githubusercontent.com/darisees/darisees/output/activity.svg" width="100%" alt="Contribution heatmap for the last 12 months, with streaks" />
 

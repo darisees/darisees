@@ -5,7 +5,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { profile, socials, stack, stackRows, projects, featuredRepos, featuredExclude } from './config.mjs';
+import { profile, socials, stack, stackRows, projects, showcaseTopic, featuredRepos, featuredExclude } from './config.mjs';
 import { getRepos, getLanguages, getContributions, getWeather, getLastTrack, getRepoDetails } from './lib/data.mjs';
 import { header } from './cards/header.mjs';
 import { stackCard } from './cards/stack.mjs';
@@ -57,9 +57,29 @@ await build('live.svg', async () => {
 });
 
 await build('projects.svg', async () => {
-  // Projects can live under other owners (team repos), so look each one up by owner/name.
-  const details = await getRepoDetails(projects.map((p) => p.repo), token);
-  return projectsCard(projects, Object.fromEntries(Object.entries(details).map(([k, d]) => [k, d.info])), now);
+  const extra = new Map(projects.map((p) => [p.repo, p]));
+  // Own repos with the showcase topic, plus pinned team repos owned by others.
+  const names = (await reposP).filter((r) => !r.archived && (r.topics || []).includes(showcaseTopic)).map((r) => r.full_name);
+  for (const p of projects) if (p.pin && !names.includes(p.repo)) names.push(p.repo);
+  if (!names.length) throw new Error('no showcase repos');
+  const details = await getRepoDetails(names, token);
+  const list = names
+    .map((name) => {
+      const info = details[name].info;
+      const e = extra.get(name) || {};
+      const topics = (info.topics || []).filter((t) => t !== showcaseTopic);
+      return {
+        repo: name,
+        pushedAt: info.pushed_at,
+        title: e.title || info.name,
+        kind: e.kind || topics.slice(0, 2).join(' · '),
+        desc: e.desc || info.description || '',
+        tags: e.tags || topics.slice(0, 4),
+      };
+    })
+    .sort((x, y) => String(y.pushedAt).localeCompare(String(x.pushedAt)))
+    .slice(0, 4);
+  return projectsCard(list, Object.fromEntries(Object.entries(details).map(([k, d]) => [k, d.info])), now);
 });
 
 await build('activity.svg', async () => activityCard(await getContributions(profile.user, token)));
