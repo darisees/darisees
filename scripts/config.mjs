@@ -39,17 +39,19 @@ export const stackRows = [
   { groups: [3, 4, 5, 6], weights: [1.3, 1.1, 1, 0.6] },
 ];
 
-// "Featured repos" card: a curated list, not every repo. `repo` is owner/name.
-// role 'contributor' marks a repo owned by someone else that Haidar worked on.
+// "Latest repos" card. Every public, non-archived repo Haidar owns is included
+// automatically (except the profile repo and featuredExclude), so a new repo shows
+// up without editing this file. List a repo here only to add something extra:
+// role 'contributor' marks a repo owned by someone else that Haidar worked on, and
 // `stack` is shown only when GitHub reports no languages for the repo.
 export const featuredRepos = [
-  { repo: 'darisees/arknova' },
   { repo: 'darisees/ansible-wordpress-and-blog-automations', stack: ['Ansible', 'YAML'] },
-  { repo: 'darisees/BRECO-IoT-Project' },
-  { repo: 'darisees/aws-lambda-error-monitoring' },
   { repo: 'itsmuhammadfaiz/aerovex-avx01-esp32', role: 'contributor' }, // Microprocessor & Microcontroller course
   { repo: 'itsmuhammadfaiz/secure-room-monitor-esp32', role: 'contributor' }, // Intro to Information Security course
 ];
+
+// Own repos to keep off the "Latest repos" card, as owner/name.
+export const featuredExclude = [];
 
 // "Selected systems". `repo` is owner/name; stars and last push come from the GitHub API.
 export const projects = [

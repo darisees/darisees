@@ -5,7 +5,7 @@
 
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { profile, socials, stack, stackRows, projects, featuredRepos } from './config.mjs';
+import { profile, socials, stack, stackRows, projects, featuredRepos, featuredExclude } from './config.mjs';
 import { getRepos, getLanguages, getContributions, getWeather, getLastTrack, getRepoDetails } from './lib/data.mjs';
 import { header } from './cards/header.mjs';
 import { stackCard } from './cards/stack.mjs';
@@ -66,11 +66,20 @@ await build('activity.svg', async () => activityCard(await getContributions(prof
 
 // Languages and featured repos share one full-width image so the edges line up.
 await build('overview.svg', async () => {
+  const repos = await reposP;
+  // Own repos are picked up automatically; config entries add contributor repos and overrides.
+  const byRepo = new Map(
+    repos
+      .filter((r) => !r.archived && r.full_name !== `${profile.user}/${profile.user}` && !featuredExclude.includes(r.full_name))
+      .map((r) => [r.full_name, { repo: r.full_name }]),
+  );
+  for (const f of featuredRepos) byRepo.set(f.repo, { ...byRepo.get(f.repo), ...f });
+  const featured = [...byRepo.values()];
   const [langs, details] = await Promise.all([
-    getLanguages(await reposP, token),
-    getRepoDetails(featuredRepos.map((f) => f.repo), token),
+    getLanguages(repos, token),
+    getRepoDetails(featured.map((f) => f.repo), token),
   ]);
-  return pairCard(languagesPanel(langs), reposPanel(featuredRepos, details));
+  return pairCard(languagesPanel(langs), reposPanel(featured, details));
 });
 
 console.log(failed ? `${failed} card(s) kept their previous version.` : 'All cards built.');
