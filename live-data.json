@@ -1,0 +1,19 @@
+{
+  "weather": {
+    "source": "BMKG",
+    "label": "Mostly Cloudy",
+    "weather_code": 3,
+    "temperature_2m": 22,
+    "apparent_temperature": null,
+    "relative_humidity_2m": 89,
+    "wind_speed_10m": 2.2,
+    "is_day": 0
+  },
+  "track": {
+    "name": "Merry Christmas, Please Don't Call",
+    "artist": "Bleachers",
+    "album": "Merry Christmas, Please Don't Call",
+    "nowPlaying": true,
+    "playedAt": "2026-12-26T17:45:32.178Z"
+  }
+}

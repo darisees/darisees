@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="216" viewBox="0 0 1000 216" role="img" aria-labelledby="title">
+<title id="title">Malang weather: 22°C, Mostly Cloudy (data: BMKG). Last played: Merry Christmas, Please Don't Call by Bleachers</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif;fill:#e6edf3}
+.m{font-family:'JetBrains Mono', 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace}
+.mu{fill:#8b98a5}
+.tl{fill:#2dd4bf}
+.b{font-weight:700}
+
+.spin{animation:spin 18s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.drop{animation:drop 1.2s ease-in infinite}
+@keyframes drop{0%{opacity:0;transform:translateY(-4px)}30%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+.eq{transform-box:fill-box;transform-origin:bottom;animation:eq .9s ease-in-out infinite}
+.eq-off{transform-box:fill-box;transform-origin:bottom;transform:scaleY(.25);opacity:.5}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.in{animation:in .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect x="0.5" y="0.5" width="999" height="215" rx="12" fill="#0d1117" stroke="#1d2a33"/>
+<text x="24" y="34" font-size="16" class="b">Live</text><text x="67.92" y="34" font-size="11" class="m mu">Malang, ID · synced 00:45 WIB</text><rect x="24" y="52" width="468" height="140" rx="10" fill="#0d1117" stroke="#1d2a33"/>
+<text x="44" y="78" font-size="11" class="m tl">weather · malang</text><g transform="translate(84,124)"><path d="M-22,12 C-34,12 -34,-4 -22,-5 C-21,-18 -2,-22 4,-11 C12,-19 26,-12 24,-2 C35,-1 35,12 24,12 Z" fill="#111922" stroke="#e6edf3" stroke-width="1.6"/></g>
+<text x="140" y="124" font-size="36" class="b">22°C</text>
+<text x="140" y="148" font-size="14" class="mu">Mostly Cloudy</text>
+<text x="300" y="110" font-size="11" class="m mu">humidity</text>
+<text x="300" y="128" font-size="15" class="m">89%</text>
+<text x="390" y="110" font-size="11" class="m mu">wind</text>
+<text x="390" y="128" font-size="15" class="m">2.2 km/h</text><rect x="508" y="52" width="468" height="140" rx="10" fill="#0d1117" stroke="#1d2a33"/>
+<text x="528" y="78" font-size="11" class="m tl">music · listenbrainz/darisee</text><g><rect x="536" y="104" width="5" height="30" rx="2" fill="#2dd4bf" class="eq" style="animation-delay:0s"/><rect x="544" y="104" width="5" height="30" rx="2" fill="#2dd4bf" class="eq" style="animation-delay:0.18s"/><rect x="552" y="104" width="5" height="30" rx="2" fill="#2dd4bf" class="eq" style="animation-delay:0.36s"/><rect x="560" y="104" width="5" height="30" rx="2" fill="#2dd4bf" class="eq" style="animation-delay:0.54s"/></g>
+<text x="584" y="116" font-size="18" class="b">Merry Christmas, Please Don't Call</text>
+<text x="584" y="138" font-size="14" class="mu">Bleachers</text>
+<text x="584" y="158" font-size="11" class="m tl">now playing</text>
+</svg>

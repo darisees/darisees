@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="376" viewBox="0 0 1000 376" role="img" aria-labelledby="title">
+<title id="title">Selected systems: Homelab Monitoring, Ansible WordPress &amp; Blog Automation, ARKNOVA Website, AEROVEX AVX-01</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif;fill:#e6edf3}
+.m{font-family:'JetBrains Mono', 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace}
+.mu{fill:#8b98a5}
+.tl{fill:#2dd4bf}
+.b{font-weight:700}
+
+.in{animation:in .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect x="0.5" y="0.5" width="999" height="375" rx="12" fill="#0d1117" stroke="#1d2a33"/>
+<text x="24" y="34" font-size="16" class="b">Selected systems</text><text x="169.68" y="34" font-size="11" class="m mu">what I have built so far</text><rect x="24" y="52" width="468" height="142" rx="10" fill="#0d1117" stroke="#1d2a33"/>
+<rect x="24" y="68" width="3" height="22" rx="1.5" fill="#2dd4bf"/>
+<text x="42" y="84" font-size="15.5" class="b">Homelab Monitoring</text>
+<text x="42" y="102" font-size="10.5" class="m tl">infra · observability</text><text x="476" y="82" font-size="10.5" class="m mu" text-anchor="end">★ 1 · 5h ago</text><circle cx="433.45" cy="98" r="4" fill="#4ade80"/>
+<text x="476" y="102" font-size="10.5" class="m mu" text-anchor="end">Shell</text><text x="42" y="128" font-size="12.5" class="mu">Docker Compose homelab on a laptop: Nginx, n8n and PostgreSQL</text><text x="42" y="146" font-size="12.5" class="mu">with backups, watched by Prometheus and Grafana.</text><rect x="42" y="162" width="55.2" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="51" y="176" font-size="10" class="m">Docker</text><rect x="103.2" y="162" width="80" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="112.2" y="176" font-size="10" class="m">Prometheus</text><rect x="189.2" y="162" width="61.4" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="198.2" y="176" font-size="10" class="m">Grafana</text><rect x="256.6" y="162" width="36.6" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="265.6" y="176" font-size="10" class="m">n8n</text><rect x="508" y="52" width="468" height="142" rx="10" fill="#0d1117" stroke="#1d2a33"/>
+<rect x="508" y="68" width="3" height="22" rx="1.5" fill="#2dd4bf"/>
+<text x="526" y="84" font-size="15.5" class="b">Ansible WordPress &amp; Blog Automation</text>
+<text x="526" y="102" font-size="10.5" class="m tl">infra · automation</text><text x="960" y="82" font-size="10.5" class="m mu" text-anchor="end">★ 1 · 4d ago</text><circle cx="917.45" cy="98" r="4" fill="#f87171"/>
+<text x="960" y="102" font-size="10.5" class="m mu" text-anchor="end">Jinja</text><text x="526" y="128" font-size="12.5" class="mu">Automated WordPress and blog deployment on AWS EC2 with Ansible,</text><text x="526" y="146" font-size="12.5" class="mu">behind an Application Load Balancer with Auto Scaling.</text><rect x="526" y="162" width="61.4" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="535" y="176" font-size="10" class="m">AWS EC2</text><rect x="593.4" y="162" width="61.4" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="602.4" y="176" font-size="10" class="m">Ansible</text><rect x="660.8" y="162" width="36.6" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="669.8" y="176" font-size="10" class="m">ALB</text><rect x="703.4" y="162" width="92.4" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="712.4" y="176" font-size="10" class="m">Auto Scaling</text><rect x="24" y="210" width="468" height="142" rx="10" fill="#0d1117" stroke="#1d2a33"/>
+<rect x="24" y="226" width="3" height="22" rx="1.5" fill="#2dd4bf"/>
+<text x="42" y="242" font-size="15.5" class="b">ARKNOVA Website</text>
+<text x="42" y="260" font-size="10.5" class="m tl">web · frontend</text><text x="476" y="240" font-size="10.5" class="m mu" text-anchor="end">★ 1 · 4d ago</text><circle cx="446.47" cy="256" r="4" fill="#a78bfa"/>
+<text x="476" y="260" font-size="10.5" class="m mu" text-anchor="end">CSS</text><text x="42" y="286" font-size="12.5" class="mu">Website for ARKNOVA, a cloud infrastructure startup concept: page</text><text x="42" y="304" font-size="12.5" class="mu">structure, UI components, animation, and branding.</text><rect x="42" y="320" width="61.4" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="51" y="334" font-size="10" class="m">Next.js</text><rect x="109.4" y="320" width="80" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="118.4" y="334" font-size="10" class="m">TypeScript</text><rect x="195.4" y="320" width="36.6" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="204.4" y="334" font-size="10" class="m">CSS</text><rect x="508" y="210" width="468" height="142" rx="10" fill="#0d1117" stroke="#1d2a33"/>
+<rect x="508" y="226" width="3" height="22" rx="1.5" fill="#2dd4bf"/>
+<text x="526" y="242" font-size="15.5" class="b">AEROVEX AVX-01</text>
+<text x="526" y="260" font-size="10.5" class="m tl">iot · embedded · team project</text><text x="960" y="240" font-size="10.5" class="m mu" text-anchor="end">★ 1 · 5d ago</text><circle cx="930.47" cy="256" r="4" fill="#ff5c93"/>
+<text x="960" y="260" font-size="10.5" class="m mu" text-anchor="end">C++</text><text x="526" y="286" font-size="12.5" class="mu">ESP32 air monitor that reads DHT22 and MQ135, then runs a filter</text><text x="526" y="304" font-size="12.5" class="mu">fan and alarms when readings cross set limits.</text><rect x="526" y="320" width="49" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="535" y="334" font-size="10" class="m">ESP32</text><rect x="581" y="320" width="36.6" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="590" y="334" font-size="10" class="m">C++</text><rect x="623.6" y="320" width="49" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="632.6" y="334" font-size="10" class="m">DHT22</text><rect x="678.6" y="320" width="49" height="20" rx="10" fill="#111922" stroke="#1d2a33"/>
+<text x="687.6" y="334" font-size="10" class="m">MQ135</text>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-labelledby="title">
+<title id="title">Languages across 6 public repos: JavaScript 16.7%, Jinja 16.7%, Python 16.7%, C++ 10.9%, Shell 9.4%, CSS 8.9%, Other 20.9%. Featured repositories: homelab-monitoring, BRECO-IoT-Project, ansible-wordpress-and-blog-automations, arknova.</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif;fill:#e6edf3}
+.m{font-family:'JetBrains Mono', 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace}
+.mu{fill:#8b98a5}
+.tl{fill:#2dd4bf}
+.b{font-weight:700}
+
+.in{animation:in .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+
+<g transform="translate(0,10)"><defs>
+  <linearGradient id="sheen-lang" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#111922"/>
+    <stop offset="1" stop-color="#0d1117"/>
+  </linearGradient>
+  <radialGradient id="tint-lang" cx="0.85" cy="0" r="0.7">
+    <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.10"/>
+    <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x="0.5" y="0.5" width="485" height="269" rx="12" fill="url(#sheen-lang)" stroke="#1d2a33"/>
+<rect x="1" y="1" width="484" height="268" rx="12" fill="url(#tint-lang)"/><clipPath id="lang-bar"><rect x="32" y="34" width="422" height="10" rx="5"/></clipPath><g clip-path="url(#lang-bar)"><g class="grow"><rect x="32" y="34" width="68.47995455263057" height="10" fill="#facc15"/><rect x="102.47995455263057" y="34" width="68.33333333333331" height="10" fill="#f87171"/><rect x="172.8132878859639" y="34" width="68.33333333333331" height="10" fill="#4f8cff"/><rect x="243.1466212192972" y="34" width="43.84130567953093" height="10" fill="#ff5c93"/><rect x="288.98792689882816" y="34" width="37.46210893374589" height="10" fill="#4ade80"/><rect x="328.45003583257403" y="34" width="35.36218172235088" height="10" fill="#a78bfa"/><rect x="365.8122175549249" y="34" width="88.18778244507511" height="10" fill="#2b3a45"/></g></g><g class="in" style="animation-delay:0.70s"><rect x="32" y="71" width="12" height="12" rx="3" fill="#facc15"/>
+<text x="54" y="82" font-size="15">JavaScript</text>
+<text x="54" y="101" font-size="11.5" class="m mu">16.7%</text></g><g class="in" style="animation-delay:0.80s"><rect x="252" y="71" width="12" height="12" rx="3" fill="#f87171"/>
+<text x="274" y="82" font-size="15">Jinja</text>
+<text x="274" y="101" font-size="11.5" class="m mu">16.7%</text></g><g class="in" style="animation-delay:0.90s"><rect x="32" y="115" width="12" height="12" rx="3" fill="#4f8cff"/>
+<text x="54" y="126" font-size="15">Python</text>
+<text x="54" y="145" font-size="11.5" class="m mu">16.7%</text></g><g class="in" style="animation-delay:1.00s"><rect x="252" y="115" width="12" height="12" rx="3" fill="#ff5c93"/>
+<text x="274" y="126" font-size="15">C++</text>
+<text x="274" y="145" font-size="11.5" class="m mu">10.9%</text></g><g class="in" style="animation-delay:1.10s"><rect x="32" y="159" width="12" height="12" rx="3" fill="#4ade80"/>
+<text x="54" y="170" font-size="15">Shell</text>
+<text x="54" y="189" font-size="11.5" class="m mu">9.4%</text></g><g class="in" style="animation-delay:1.20s"><rect x="252" y="159" width="12" height="12" rx="3" fill="#a78bfa"/>
+<text x="274" y="170" font-size="15">CSS</text>
+<text x="274" y="189" font-size="11.5" class="m mu">8.9%</text></g><g class="in" style="animation-delay:1.30s"><rect x="32" y="203" width="12" height="12" rx="3" fill="none" stroke="#8b98a5"/>
+<text x="54" y="214" font-size="15">Other</text>
+<text x="54" y="233" font-size="11.5" class="m mu">20.9%</text></g></g>
+<g transform="translate(514,10)"><defs>
+  <linearGradient id="sheen-repos" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#111922"/>
+    <stop offset="1" stop-color="#0d1117"/>
+  </linearGradient>
+  <radialGradient id="tint-repos" cx="0.85" cy="0" r="0.7">
+    <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.10"/>
+    <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x="0.5" y="0.5" width="485" height="269" rx="12" fill="url(#sheen-repos)" stroke="#1d2a33"/>
+<rect x="1" y="1" width="484" height="268" rx="12" fill="url(#tint-repos)"/><text x="32" y="48" font-size="15">homelab-monitoring</text>
+<text x="32" y="67" font-size="11.5" class="m mu">Shell, PowerShell, Go Template</text><rect x="398.8" y="33" width="55.2" height="20" rx="6" fill="#2dd4bf" fill-opacity="0.08" stroke="#2dd4bf" stroke-opacity="0.6"/>
+<text x="426.40000000000003" y="47" font-size="10" class="m" text-anchor="middle" style="fill:#2dd4bf">latest</text><path d="M32,80 H454" stroke="#1d2a33"/><text x="32" y="104" font-size="15">BRECO-IoT-Project</text>
+<text x="32" y="123" font-size="11.5" class="m mu">C++, C</text><path d="M32,136 H454" stroke="#1d2a33"/><text x="32" y="160" font-size="15">ansible-wordpress-and-blog-automations</text>
+<text x="32" y="179" font-size="11.5" class="m mu">Jinja</text><path d="M32,192 H454" stroke="#1d2a33"/><text x="32" y="216" font-size="15">arknova</text>
+<text x="32" y="235" font-size="11.5" class="m mu">CSS, TypeScript, JavaScript</text></g>
+</svg>
