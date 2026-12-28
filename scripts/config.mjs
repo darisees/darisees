@@ -103,7 +103,7 @@ export const projects = [
   {
     repo: 'darisees/TuxNap',
     title: 'TuxNap',
-    kind: 'tool · windows',
+    kind: 'sysadmin · windows',
     desc: 'Stops WSL and Docker cleanly while a game or heavy app runs, and brings the same containers back afterwards.',
     tags: ['PowerShell', 'WSL 2', 'Docker', 'WPF'],
   },
