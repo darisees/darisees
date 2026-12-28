@@ -31,6 +31,8 @@
 Computer Engineering student at Universitas Brawijaya (FILKOM), working across cloud infrastructure, computer networks, and automation. Currently a Cloud Solutions Architect Intern at AWS.
 
 **Repositories**
+- [TuxNap](https://github.com/darisees/TuxNap) (PowerShell, WSL 2, Docker, WPF)
+- [homelab-monitoring](https://github.com/darisees/homelab-monitoring) (Docker Compose, Prometheus, Grafana, n8n)
 - [ansible-wordpress-and-blog-automations](https://github.com/darisees/ansible-wordpress-and-blog-automations) (AWS EC2, Application Load Balancer, Auto Scaling, Ansible)
 - [aws-lambda-error-monitoring](https://github.com/darisees/aws-lambda-error-monitoring) (AWS Lambda, CloudWatch, SNS, Python)
 - [BRECO-IoT-Project](https://github.com/darisees/BRECO-IoT-Project) (IoT, C++, Wokwi, TEKRA 2026)

@@ -100,4 +100,11 @@ export const projects = [
     desc: 'Docker Compose homelab on a laptop: Nginx, n8n and PostgreSQL with backups, watched by Prometheus and Grafana.',
     tags: ['Docker', 'Prometheus', 'Grafana', 'n8n'],
   },
+  {
+    repo: 'darisees/TuxNap',
+    title: 'TuxNap',
+    kind: 'tool · windows',
+    desc: 'Stops WSL and Docker cleanly while a game or heavy app runs, and brings the same containers back afterwards.',
+    tags: ['PowerShell', 'WSL 2', 'Docker', 'WPF'],
+  },
 ];
