@@ -30,16 +30,32 @@ function layoutPills(items, innerW) {
   return rows;
 }
 
-// AWS is not in Simple Icons, so it gets a small drawn mark: the word and the smile arrow.
+// AWS, Azure and SQL Server are not in Simple Icons, so they get small drawn marks
+// in their brand colours. AWS: the word and the smile arrow.
 function awsMark() {
   return `<text x="7" y="7.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="#E6EDF3" font-family="Arial,sans-serif">aws</text>
   <path d="M1.5,10 Q7,13.2 12.5,10" fill="none" stroke="#FF9900" stroke-width="1.4" stroke-linecap="round"/>
   <path d="M10.6,9.2 L12.8,9.9 L12.2,12" fill="none" stroke="#FF9900" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 
+// Azure: a simple slanted "A" made of two blue strokes.
+function azureMark() {
+  return `<path d="M1,13 L6.2,1 L9,1 L4.6,13 Z" fill="#0078D4"/>
+  <path d="M7.4,6.2 L13,13 L5.8,13 Z" fill="#50A8F0"/>`;
+}
+
+// SQL Server: a red database cylinder.
+function sqlServerMark() {
+  return `<ellipse cx="7" cy="3" rx="5.5" ry="2.2" fill="#CC2927"/>
+  <path d="M1.5,3 V11 A5.5,2.2 0 0 0 12.5,11 V3 A5.5,2.2 0 0 1 1.5,3 Z" fill="#A91D22"/>
+  <path d="M1.5,7 A5.5,2.2 0 0 0 12.5,7" fill="none" stroke="#E25A55" stroke-width="0.9"/>`;
+}
+
+const drawn = { AWS: awsMark, Azure: azureMark, 'SQL Server': sqlServerMark };
+
 function logo(name) {
   const ic = icons[name];
-  const inner = ic ? `<path d="${ic.path}" fill="${ic.hex}" transform="scale(${ICON / 24})"/>` : name === 'AWS' ? awsMark() : '';
+  const inner = ic ? `<path d="${ic.path}" fill="${ic.hex}" transform="scale(${ICON / 24})"/>` : drawn[name] ? drawn[name]() : '';
   return `<g transform="translate(11,${(PILL_H - ICON) / 2})">${inner}</g>`;
 }
 
