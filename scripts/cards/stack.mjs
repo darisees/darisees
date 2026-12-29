@@ -30,7 +30,7 @@ function layoutPills(items, innerW) {
   return rows;
 }
 
-// AWS, Azure and SQL Server are not in Simple Icons, so they get small drawn marks
+// AWS, Azure, SQL Server, PowerShell and WSL are not in Simple Icons, so they get small drawn marks
 // in their brand colours. AWS: the word and the smile arrow.
 function awsMark() {
   return `<text x="7" y="7.5" font-size="7.5" font-weight="700" text-anchor="middle" fill="#E6EDF3" font-family="Arial,sans-serif">aws</text>
@@ -51,7 +51,19 @@ function sqlServerMark() {
   <path d="M1.5,7 A5.5,2.2 0 0 0 12.5,7" fill="none" stroke="#E25A55" stroke-width="0.9"/>`;
 }
 
-const drawn = { AWS: awsMark, Azure: azureMark, 'SQL Server': sqlServerMark };
+// PowerShell: a slanted blue tile with a prompt.
+function powershellMark() {
+  return `<path d="M3.4,1.5 H13.4 L10.6,12.5 H0.6 Z" fill="#2F6FD0"/>
+  <path d="M4.6,4.2 L7.4,7 L3.9,9.8 M7.4,10 H9.8" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+// WSL: a Windows-blue terminal window with a Linux-yellow prompt.
+function wslMark() {
+  return `<rect x="0.7" y="1.7" width="12.6" height="10.6" rx="2" fill="none" stroke="#3AA0F3" stroke-width="1.3"/>
+  <path d="M3.4,4.8 L5.8,7 L3.4,9.2 M7,9.4 H10" fill="none" stroke="#FCC624" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+const drawn = { AWS: awsMark, Azure: azureMark, 'SQL Server': sqlServerMark, PowerShell: powershellMark, WSL: wslMark };
 
 function logo(name) {
   const ic = icons[name];
@@ -100,7 +112,7 @@ export function stackCard(stack, stackRows) {
   const top2 = busY + 30;
   const H = top2 + rows[1].h + 44;
 
-  let body = enter(heading(PAD, 34, 'Tech stack', 'one network, seven subnets'), 0.05);
+  let body = enter(heading(PAD, 34, 'Tech stack', 'one network, eight subnets'), 0.05);
   let bi = 0;
   const links = [];
 

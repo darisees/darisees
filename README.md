@@ -9,7 +9,7 @@
   <img src="https://raw.githubusercontent.com/darisees/darisees/output/btn-portfolio.svg" height="32" alt="Portfolio (coming soon)" />
 </p>
 
-<img src="https://raw.githubusercontent.com/darisees/darisees/output/stack.svg" width="100%" alt="Tech stack drawn as a network: Cloud and Infrastructure, Networking, Observability, Backend and Data, Frontend, Automation, Design" />
+<img src="https://raw.githubusercontent.com/darisees/darisees/output/stack.svg" width="100%" alt="Tech stack drawn as a network: Cloud and Infrastructure, Networking, Observability, IoT and Embedded, Backend and Data, Frontend, Automation, Design" />
 
 <a href="https://listenbrainz.org/user/darisee/"><img src="https://raw.githubusercontent.com/darisees/darisees/output/live.svg" width="100%" alt="Live card: Malang weather and the last track played, from ListenBrainz" /></a>
 

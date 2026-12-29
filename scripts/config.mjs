@@ -24,19 +24,20 @@ export const socials = [
 
 // Tech stack, drawn as subnets on one network. `learning: true` marks tools still being learned.
 export const stack = [
-  { name: 'Cloud & Infrastructure', cidr: '10.0.1.0/24', items: ['AWS', 'Linux', 'Docker', 'Proxmox', 'Nginx', { name: 'Azure', learning: true }, { name: 'Kubernetes', learning: true }, { name: 'Terraform', learning: true }] },
-  { name: 'Networking', cidr: '10.0.2.0/24', items: ['MikroTik', 'Cisco'] },
+  { name: 'Cloud & Infrastructure', cidr: '10.0.1.0/24', items: ['AWS', 'Linux', 'Docker', 'Proxmox', 'Nginx', 'WSL', { name: 'Azure', learning: true }, { name: 'Kubernetes', learning: true }, { name: 'Terraform', learning: true }] },
+  { name: 'Networking', cidr: '10.0.2.0/24', items: ['MikroTik', 'Cisco', 'Tailscale'] },
   { name: 'Observability', cidr: '10.0.3.0/24', items: ['Prometheus', 'Grafana'] },
-  { name: 'Backend & Data', cidr: '10.0.4.0/24', items: ['Node.js', 'PostgreSQL', 'SQL Server', 'Python', 'C++'] },
-  { name: 'Frontend', cidr: '10.0.5.0/24', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'] },
-  { name: 'Automation', cidr: '10.0.6.0/24', items: ['Ansible', 'n8n', 'Bash', 'Git', 'GitHub Actions'] },
-  { name: 'Design', cidr: '10.0.7.0/24', items: ['Figma'] },
+  { name: 'IoT & Embedded', cidr: '10.0.4.0/24', items: ['ESP32', 'Arduino'] },
+  { name: 'Backend & Data', cidr: '10.0.5.0/24', items: ['Node.js', 'PostgreSQL', 'SQL Server', 'Python', 'C++'] },
+  { name: 'Frontend', cidr: '10.0.6.0/24', items: ['TypeScript', 'React', 'Next.js', 'Tailwind CSS'] },
+  { name: 'Automation', cidr: '10.0.7.0/24', items: ['Ansible', 'n8n', 'Bash', 'PowerShell', 'Git', 'GitHub Actions'] },
+  { name: 'Design', cidr: '10.0.8.0/24', items: ['Figma'] },
 ];
 
 // Two rows of subnets, with relative box widths.
 export const stackRows = [
-  { groups: [0, 1, 2], weights: [2.4, 0.8, 0.8] },
-  { groups: [3, 4, 5, 6], weights: [1.3, 1.1, 1, 0.6] },
+  { groups: [0, 1, 2, 3], weights: [412, 160, 164, 168] },
+  { groups: [4, 5, 6, 7], weights: [260, 245, 260, 139] },
 ];
 
 // "Latest repos" card. Every public, non-archived repo Haidar owns is included
