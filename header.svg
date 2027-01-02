@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title">
+<title id="title">Hi, I'm Haidar. From packets to the cloud. Computer Engineering at Universitas Brawijaya. I set up networks, automate servers, and keep systems running from the rack to the cloud. Cloud &amp; Infra / Cloud Solutions Architect Intern @ AWS</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif;fill:#e6edf3}
+.m{font-family:'JetBrains Mono', 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace}
+.mu{fill:#8b98a5}
+.tl{fill:#2dd4bf}
+.b{font-weight:700}
+
+.link{fill:none;stroke:#2b3a45;stroke-width:2;stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-12}}
+.live{animation:live 2s ease-in-out infinite}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+.led{animation:led 1.6s ease-in-out infinite}
+.l2{animation-delay:.4s}.l3{animation-delay:.8s}
+@keyframes led{0%,100%{opacity:.25}50%{opacity:1}}
+.in{animation:in .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.grow{transform-box:fill-box;transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) .2s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<rect x="0.5" y="0.5" width="999" height="309" rx="12" fill="#0d1117" stroke="#1d2a33"/>
+
+<defs>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2b3a45"/></pattern>
+  <linearGradient id="fade" x1="0" x2="1">
+    <stop offset="0" stop-color="#0d1117" stop-opacity="1"/>
+    <stop offset="0.6" stop-color="#0d1117" stop-opacity="0.35"/>
+    <stop offset="1" stop-color="#0d1117" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#2dd4bf" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect x="1" y="1" width="998" height="308" rx="12" fill="url(#grid)"/>
+<rect x="1" y="1" width="998" height="308" rx="12" fill="url(#fade)"/>
+
+<g class="in" style="animation-delay:0.10s"><circle cx="54" cy="58" r="4.5" fill="#2dd4bf" class="live"/>
+<text x="68" y="63" font-size="14" class="m mu">Malang, Indonesia</text></g>
+<g class="in" style="animation-delay:0.25s"><text x="45" y="128" font-size="56" class="b">Hi, I'm Haidar.</text></g>
+<g class="in" style="animation-delay:0.40s"><text x="47" y="172" font-size="26" class="b tl">From packets to the cloud.</text></g>
+<g class="in" style="animation-delay:0.55s"><text x="48" y="210" font-size="16" class="mu">Computer Engineering at Universitas Brawijaya. I set up networks,</text>
+<text x="48" y="234" font-size="16" class="mu">automate servers, and keep systems running from the rack to the cloud.</text></g>
+<g class="in" style="animation-delay:0.70s"><rect x="48" y="264" width="3" height="20" fill="#2dd4bf"/>
+<text x="60" y="279" font-size="13.5" class="m tl">Cloud &amp; Infra / Cloud Solutions Architect Intern @ AWS</text></g>
+
+<g transform="translate(0,24)">
+<g class="in" style="animation-delay:1.20s"><circle cx="850" cy="60" r="80" fill="url(#glow)"/></g>
+
+<!-- links -->
+<g class="in" style="animation-delay:1.30s"><path d="M680,212 L735,212" class="link"/>
+<path d="M785,212 C809,212 828,154 828,84" class="link"/>
+<path d="M880,84 C910,84 935,130 935,184" class="link"/></g>
+<circle r="4" fill="#2dd4bf" opacity="0">
+  <animateMotion dur="4.2s" begin="1.6s" repeatCount="indefinite" path="M660,212 L785,212 C809,212 828,154 828,84 L880,84 C910,84 935,130 935,186" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/>
+  <animate attributeName="opacity" dur="4.2s" begin="1.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.1;0.85;1"/>
+</circle>
+<circle r="4" fill="#2dd4bf" opacity="0">
+  <animateMotion dur="4.2s" begin="3s" repeatCount="indefinite" path="M660,212 L785,212 C809,212 828,154 828,84 L880,84 C910,84 935,130 935,186" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/>
+  <animate attributeName="opacity" dur="4.2s" begin="3s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.1;0.85;1"/>
+</circle>
+<circle r="4" fill="#2dd4bf" opacity="0">
+  <animateMotion dur="4.2s" begin="4.4s" repeatCount="indefinite" path="M660,212 L785,212 C809,212 828,154 828,84 L880,84 C910,84 935,130 935,186" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/>
+  <animate attributeName="opacity" dur="4.2s" begin="4.4s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.1;0.85;1"/>
+</circle>
+
+<!-- lan host -->
+<g class="in" style="animation-delay:0.80s"><g transform="translate(640,196)">
+  <rect width="40" height="27" rx="4" fill="#111922" stroke="#14b8a6" stroke-width="1.5"/>
+  <rect x="6" y="6" width="28" height="3" rx="1.5" fill="#2b3a45"/>
+  <rect x="6" y="12" width="18" height="3" rx="1.5" fill="#2b3a45"/>
+  <path d="M14,32 H26" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+</g>
+<text x="660" y="252" font-size="11" class="m mu" text-anchor="middle">LAN</text></g>
+
+<!-- edge router -->
+<g class="in" style="animation-delay:0.95s"><g transform="translate(735,200)">
+  <path d="M10,0 V-12 M40,0 V-12" stroke="#14b8a6" stroke-width="1.5" stroke-linecap="round"/>
+  <rect width="50" height="24" rx="5" fill="#111922" stroke="#14b8a6" stroke-width="1.5"/>
+  <circle cx="12" cy="12" r="2.4" class="led" fill="#2dd4bf"/>
+  <circle cx="21" cy="12" r="2.4" class="led l2" fill="#2dd4bf"/>
+  <circle cx="30" cy="12" r="2.4" class="led l3" fill="#2dd4bf"/>
+</g>
+<text x="760" y="252" font-size="11" class="m mu" text-anchor="middle">Edge</text></g>
+
+<!-- cloud -->
+<g class="in" style="animation-delay:1.10s"><g transform="translate(850,60)">
+  <path d="M-46,22 C-64,22 -66,-2 -48,-6 C-48,-28 -20,-36 -8,-20 C2,-40 36,-36 36,-10 C56,-10 60,22 38,22 Z"
+        fill="#111922" stroke="#2dd4bf" stroke-width="1.8"/>
+  <text x="-6" y="11" font-size="13" class="m tl b" text-anchor="middle">Cloud</text>
+</g></g>
+
+<!-- server -->
+<g class="in" style="animation-delay:1.25s"><g transform="translate(915,186)">
+  <rect width="40" height="44" rx="4" fill="#111922" stroke="#14b8a6" stroke-width="1.5"/>
+  <path d="M0,15 H40 M0,29 H40" stroke="#14b8a6" stroke-width="1"/>
+  <rect x="6" y="6" width="16" height="3" rx="1.5" fill="#2b3a45"/>
+  <rect x="6" y="20" width="16" height="3" rx="1.5" fill="#2b3a45"/>
+  <rect x="6" y="34" width="16" height="3" rx="1.5" fill="#2b3a45"/>
+  <circle cx="32" cy="7.5" r="2.2" class="led" fill="#2dd4bf"/>
+  <circle cx="32" cy="21.5" r="2.2" class="led l2" fill="#2dd4bf"/>
+  <circle cx="32" cy="35.5" r="2.2" class="led l3" fill="#2dd4bf"/>
+</g>
+<text x="935" y="252" font-size="11" class="m mu" text-anchor="middle">Server</text></g>
+</g>
+
+</svg>
